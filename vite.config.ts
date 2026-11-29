@@ -51,6 +51,10 @@ export default defineConfig(() => {
                 name: 'vendor-three',
                 test: /node_modules[\\/]three/,
               },
+              {
+                name: 'vendor-firebase',
+                test: /node_modules[\\/](firebase|@firebase)/,
+              },
             ],
           },
         },

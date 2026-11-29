@@ -19,7 +19,8 @@ export interface Certification {
   issuedDate: string;
   credentialId?: string;
   skills?: string[];
-  category: 'Google & GenAI' | 'Infosys Springboard' | 'Coursera & Technical' | 'Badges & Honors';
+  isBadge?: boolean;
+  category: 'Google Badges' | 'Infosys Springboard' | 'Coursera & Technical' | 'Badges & Honors';
   badgeUrl?: string;
 }
 
@@ -37,6 +38,8 @@ export interface EducationItem {
   period: string;
   rank: string;
   description?: string;
+  skills?: string[];
+  credentialType?: string;
 }
 
 export interface Achievement {
@@ -108,14 +111,25 @@ export const EDUCATION: EducationItem[] = [
     institution: "Saintgits College of Applied Sciences",
     period: "2023 – 2025",
     rank: "University 3rd Rank Holder",
-    description: "Advanced postgraduate studies focusing on AI architectures, machine learning theory, NLP, computer vision, and practical intelligent applications."
+    description: "Advanced postgraduate studies focusing on AI architectures, machine learning theory, NLP, computer vision, and practical intelligent applications.",
+    credentialType: "Verified Degree"
   },
   {
     degree: "Bachelor of Science in Electronics",
     institution: "College of Applied Sciences (CAS)",
     period: "2020 – 2023",
     rank: "University 7th Rank Holder",
-    description: "Comprehensive undergraduate foundation in electronic systems, hardware integration, sensor interfacing, and analytical problem-solving."
+    description: "Comprehensive undergraduate foundation in electronic systems, hardware integration, sensor interfacing, and analytical problem-solving.",
+    credentialType: "Verified Degree"
+  },
+  {
+    degree: "Higher Secondary Education",
+    institution: "Technical Higher Secondary School (IHRD)",
+    period: "Jun 2018 – Mar 2020",
+    rank: "Computer Science",
+    description: "Higher secondary technical curriculum focused on Computer Science fundamentals, structured programming, and mathematical problem-solving.",
+    skills: ["Computer Science"],
+    credentialType: "Higher Secondary"
   }
 ];
 
@@ -145,6 +159,7 @@ export const SKILLS_CATEGORIES = {
 };
 
 export const LANGUAGES = [
+  { name: "Malayalam", proficiency: "Native" },
   { name: "English", proficiency: "Professional Working (C1)" },
   { name: "Hindi", proficiency: "Elementary (A1–A2)" }
 ];
@@ -157,7 +172,8 @@ export const CERTIFICATIONS: Certification[] = [
     year: "2026",
     issuedDate: "Nov 2026",
     credentialId: "29887169",
-    category: "Google & GenAI"
+    isBadge: true,
+    category: "Google Badges"
   },
   {
     id: "cert-2",
@@ -166,7 +182,8 @@ export const CERTIFICATIONS: Certification[] = [
     year: "2026",
     issuedDate: "Nov 2026",
     credentialId: "29872819",
-    category: "Google & GenAI"
+    isBadge: true,
+    category: "Google Badges"
   },
   {
     id: "cert-3",
@@ -175,7 +192,8 @@ export const CERTIFICATIONS: Certification[] = [
     year: "2026",
     issuedDate: "Nov 2026",
     credentialId: "29868463",
-    category: "Google & GenAI"
+    isBadge: true,
+    category: "Google Badges"
   },
   {
     id: "cert-4",
@@ -184,7 +202,8 @@ export const CERTIFICATIONS: Certification[] = [
     year: "2026",
     issuedDate: "Nov 2026",
     credentialId: "29744806",
-    category: "Google & GenAI"
+    isBadge: true,
+    category: "Google Badges"
   },
   {
     id: "cert-5",
@@ -193,7 +212,18 @@ export const CERTIFICATIONS: Certification[] = [
     year: "2026",
     issuedDate: "Nov 2026",
     credentialId: "29741158",
-    category: "Google & GenAI"
+    isBadge: true,
+    category: "Google Badges"
+  },
+  {
+    id: "cert-13",
+    title: "Introduction to Generative AI",
+    issuer: "Google",
+    year: "2025",
+    issuedDate: "Nov 2025",
+    credentialId: "20108803",
+    isBadge: true,
+    category: "Google Badges"
   },
   {
     id: "cert-6",
@@ -202,7 +232,7 @@ export const CERTIFICATIONS: Certification[] = [
     year: "2026",
     issuedDate: "Nov 2026",
     credentialId: "8766-34189612-1016",
-    category: "Google & GenAI"
+    category: "Coursera & Technical"
   },
   {
     id: "cert-7",
@@ -235,6 +265,7 @@ export const CERTIFICATIONS: Certification[] = [
     year: "2026",
     issuedDate: "Sep 2026",
     credentialId: "U2FsdGVkX1p1L2u3SZXUHW1nOSr7MmH3wq8TBbut3KTc8a3Iwe1Q2u3A4l",
+    isBadge: true,
     category: "Badges & Honors"
   },
   {
@@ -244,6 +275,7 @@ export const CERTIFICATIONS: Certification[] = [
     year: "2026",
     issuedDate: "Sep 2026",
     credentialId: "U2FsdGVkX18TmR3dNULvAwVACSs1L2a3S4hvoc4SYj2f4pNevJMe1Q2u3A4l",
+    isBadge: true,
     category: "Badges & Honors"
   },
   {
@@ -253,16 +285,7 @@ export const CERTIFICATIONS: Certification[] = [
     year: "2026",
     issuedDate: "Aug 2026",
     skills: ["Prompt Engineering", "Generative AI"],
-    category: "Google & GenAI"
-  },
-  {
-    id: "cert-13",
-    title: "Introduction to Generative AI",
-    issuer: "Google",
-    year: "2025",
-    issuedDate: "Nov 2025",
-    credentialId: "20108803",
-    category: "Google & GenAI"
+    category: "Coursera & Technical"
   },
   {
     id: "cert-14",

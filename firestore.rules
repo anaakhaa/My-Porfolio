@@ -1,0 +1,139 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny all unmatched paths by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedOwner() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.email == 'anakharejaniremesh227@gmail.com';
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidHttpsUrl(val, maxLen) {
+      return val is string && val.size() >= 8 && val.size() <= maxLen && val.matches('^https://.*');
+    }
+
+    function isValidPortfolioProfile(data) {
+      return data.keys().hasAll([
+          'ownerUid',
+          'ownerEmail',
+          'name',
+          'title',
+          'tagline',
+          'summary',
+          'email',
+          'phone',
+          'location',
+          'nationality',
+          'dob',
+          'availability',
+          'linkedin',
+          'github',
+          'resumePath',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerUid',
+          'ownerEmail',
+          'name',
+          'title',
+          'tagline',
+          'summary',
+          'email',
+          'phone',
+          'location',
+          'nationality',
+          'dob',
+          'availability',
+          'linkedin',
+          'github',
+          'resumePath',
+          'updatedAt'
+        ]) &&
+        isValidId(data.ownerUid) &&
+        data.ownerUid == request.auth.uid &&
+        isValidString(data.ownerEmail, 3, 120) &&
+        data.ownerEmail == 'anakharejaniremesh227@gmail.com' &&
+        isValidString(data.name, 1, 80) &&
+        isValidString(data.title, 1, 160) &&
+        isValidString(data.tagline, 1, 160) &&
+        isValidString(data.summary, 1, 1500) &&
+        isValidString(data.email, 3, 120) &&
+        isValidString(data.phone, 3, 32) &&
+        isValidString(data.location, 1, 120) &&
+        isValidString(data.nationality, 1, 60) &&
+        isValidString(data.dob, 1, 32) &&
+        isValidString(data.availability, 1, 80) &&
+        isValidHttpsUrl(data.linkedin, 240) &&
+        isValidHttpsUrl(data.github, 240) &&
+        isValidString(data.resumePath, 1, 240) &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    // Connection health check singleton
+    match /test/{docId} {
+      allow get: if isValidId(docId) && docId == 'connection';
+      allow list, create, update, delete: if false;
+    }
+
+    // Singleton public portfolio profile editable strictly by verified owner
+    match /portfolio/{docId} {
+      allow get: if isValidId(docId) && docId == 'profile';
+      allow list: if false;
+
+      allow create: if isVerifiedOwner() &&
+        isValidId(docId) &&
+        docId == 'profile' &&
+        isValidPortfolioProfile(incoming());
+
+      allow update: if isVerifiedOwner() &&
+        isValidId(docId) &&
+        docId == 'profile' &&
+        isValidPortfolioProfile(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().ownerEmail == existing().ownerEmail &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name',
+          'title',
+          'tagline',
+          'summary',
+          'email',
+          'phone',
+          'location',
+          'nationality',
+          'dob',
+          'availability',
+          'linkedin',
+          'github',
+          'resumePath',
+          'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+  }
+}

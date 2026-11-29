@@ -1,6 +1,15 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, Linkedin, Github, Download, Send, CheckCircle2, MapPin, Phone } from 'lucide-react';
 import { PersonalInfo } from '../data/portfolioData';
+import {
+  sectionContainerVariants,
+  fadeUpItemVariants,
+  fadeSlideLeftVariants,
+  fadeSlideRightVariants,
+  VIEWPORT_CONFIG,
+  EXECUTIVE_EASE,
+} from './motionPrimitives';
 
 interface ContactProps {
   onOpenResume: () => void;
@@ -24,67 +33,87 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume, personalInfo }) 
   return (
     <section
       id="contact"
-      className="py-20 relative bg-[#070d1d]"
+      className="py-20 relative bg-white"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f4f1ea] text-[#070d1d] text-xs font-bold mb-3 shadow">
-            <Mail className="w-3.5 h-3.5" />
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_CONFIG}
+          variants={sectionContainerVariants}
+          className="text-center max-w-3xl mx-auto mb-16"
+        >
+          <motion.div
+            variants={fadeUpItemVariants}
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#d9efe0] border border-[#a8d5ba] text-[#132a1c] text-xs font-bold mb-3 shadow-sm"
+          >
+            <Mail className="w-3.5 h-3.5 text-[#245c3d]" />
             <span>Get In Touch</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#f4f1ea] tracking-tight">
-            Let's Connect & <span className="underline decoration-[#f4f1ea]/40">Collaborate</span>
-          </h2>
-          <p className="mt-3 text-slate-300 text-sm sm:text-base">
+          </motion.div>
+          <motion.h2
+            variants={fadeUpItemVariants}
+            className="text-3xl sm:text-4xl font-extrabold text-[#132a1c] tracking-tight"
+          >
+            Let's Connect & <span className="text-[#245c3d] underline decoration-[#a8d5ba]">Collaborate</span>
+          </motion.h2>
+          <motion.p
+            variants={fadeUpItemVariants}
+            className="mt-3 text-[#3a5a46] text-sm sm:text-base"
+          >
             Interested in AI engineering, machine learning research, or enterprise technology? Reach out via email or LinkedIn.
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          
           {/* Left Column: Info & Links */}
-          <div className="lg:col-span-5 space-y-6">
-            
-            <div className="bg-[#0f1a36]/80 backdrop-blur-md border border-[#f4f1ea]/15 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
-              <h3 className="text-xl font-bold text-[#f4f1ea]">Contact Information</h3>
-              
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_CONFIG}
+            variants={fadeSlideLeftVariants}
+            className="lg:col-span-5 space-y-6"
+          >
+            <div className="bg-[#f5faf6] border border-[#cfe3d5] rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+              <h3 className="text-xl font-bold text-[#132a1c]">Contact Information</h3>
+
               <div className="space-y-4">
-                <a
+                <motion.a
+                  whileHover={{ x: 3 }}
+                  transition={{ duration: 0.18, ease: EXECUTIVE_EASE }}
                   href={`mailto:${personalInfo.email}`}
-                  className="flex items-center gap-4 p-4 rounded-2xl bg-[#16254a] border border-[#f4f1ea]/15 hover:border-[#f4f1ea]/50 transition-all group"
+                  className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-[#cfe3d5] hover:border-[#7ab893] transition-colors group"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[#f4f1ea]/10 border border-[#f4f1ea]/25 flex items-center justify-center text-[#f4f1ea] group-hover:scale-110 transition-transform">
+                  <div className="w-12 h-12 rounded-xl bg-[#d9efe0] border border-[#a8d5ba] flex items-center justify-center text-[#245c3d] group-hover:scale-110 transition-transform flex-shrink-0">
                     <Mail className="w-5 h-5" />
                   </div>
-                  <div>
-                    <div className="text-xs text-slate-300">Email Address</div>
-                    <div className="text-sm font-semibold text-[#f4f1ea] group-hover:text-white transition-colors">
+                  <div className="min-w-0">
+                    <div className="text-xs text-[#587a64]">Email Address</div>
+                    <div className="text-sm font-semibold text-[#132a1c] group-hover:text-[#245c3d] transition-colors truncate">
                       {personalInfo.email}
                     </div>
                   </div>
-                </a>
+                </motion.a>
 
-                <div className="flex items-center gap-4 p-4 rounded-2xl bg-[#16254a] border border-[#f4f1ea]/15">
-                  <div className="w-12 h-12 rounded-xl bg-[#f4f1ea]/10 border border-[#f4f1ea]/25 flex items-center justify-center text-[#f4f1ea]">
+                <div className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-[#cfe3d5]">
+                  <div className="w-12 h-12 rounded-xl bg-[#d9efe0] border border-[#a8d5ba] flex items-center justify-center text-[#245c3d] flex-shrink-0">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-300">Phone & WhatsApp</div>
-                    <div className="text-sm font-semibold text-[#f4f1ea]">
+                    <div className="text-xs text-[#587a64]">Phone & WhatsApp</div>
+                    <div className="text-sm font-semibold text-[#132a1c]">
                       {personalInfo.phone}
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 p-4 rounded-2xl bg-[#16254a] border border-[#f4f1ea]/15">
-                  <div className="w-12 h-12 rounded-xl bg-[#f4f1ea]/10 border border-[#f4f1ea]/25 flex items-center justify-center text-[#f4f1ea]">
+                <div className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-[#cfe3d5]">
+                  <div className="w-12 h-12 rounded-xl bg-[#d9efe0] border border-[#a8d5ba] flex items-center justify-center text-[#245c3d] flex-shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-300">Current Location</div>
-                    <div className="text-sm font-semibold text-[#f4f1ea]">
+                    <div className="text-xs text-[#587a64]">Current Location</div>
+                    <div className="text-sm font-semibold text-[#132a1c]">
                       {personalInfo.location} ({personalInfo.availability})
                     </div>
                   </div>
@@ -92,109 +121,140 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume, personalInfo }) 
               </div>
 
               {/* Social Buttons */}
-              <div className="pt-4 border-t border-[#f4f1ea]/15 flex items-center gap-3">
-                <a
+              <div className="pt-4 border-t border-[#cfe3d5] flex items-center gap-3">
+                <motion.a
+                  whileHover={{ y: -1.5 }}
+                  whileTap={{ scale: 0.98 }}
                   href={personalInfo.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#f4f1ea] text-[#070d1d] font-bold text-xs hover:bg-slate-200 transition-colors shadow"
+                  className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#245c3d] text-white font-bold text-xs hover:bg-[#1c4a31] transition-colors shadow-sm"
                 >
                   <Linkedin className="w-4 h-4" />
                   <span>LinkedIn</span>
-                </a>
-                <a
+                </motion.a>
+                <motion.a
+                  whileHover={{ y: -1.5 }}
+                  whileTap={{ scale: 0.98 }}
                   href={personalInfo.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#16254a] border border-[#f4f1ea]/25 text-[#f4f1ea] font-bold text-xs hover:bg-[#1c2e5c] transition-colors"
+                  className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#f5faf6] border border-[#cfe3d5] text-[#132a1c] font-bold text-xs hover:bg-[#eef7f0] hover:border-[#7ab893] transition-colors"
                 >
-                  <Github className="w-4 h-4" />
+                  <Github className="w-4 h-4 text-[#245c3d]" />
                   <span>GitHub</span>
-                </a>
+                </motion.a>
               </div>
 
-              <button
+              <motion.button
+                whileHover={{ y: -1.5 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={onOpenResume}
-                className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#16254a] hover:bg-[#1c2e5c] text-[#f4f1ea] font-medium text-xs border border-[#f4f1ea]/25 transition-colors"
+                className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#d9efe0] hover:bg-[#c8e8d3] text-[#132a1c] font-semibold text-xs border border-[#a8d5ba] transition-colors"
               >
-                <Download className="w-4 h-4 text-[#f4f1ea]" />
+                <Download className="w-4 h-4 text-[#245c3d]" />
                 <span>Download Full CV (PDF)</span>
-              </button>
-
+              </motion.button>
             </div>
-
-          </div>
+          </motion.div>
 
           {/* Right Column: Contact Form */}
-          <div className="lg:col-span-7">
-            <div className="bg-[#0f1a36]/80 backdrop-blur-md border border-[#f4f1ea]/15 rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
-              <h3 className="text-xl font-bold text-[#f4f1ea] mb-2">Send a Message</h3>
-              <p className="text-slate-300 text-xs sm:text-sm mb-6">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_CONFIG}
+            variants={fadeSlideRightVariants}
+            className="lg:col-span-7"
+          >
+            <div className="bg-[#f5faf6] border border-[#cfe3d5] rounded-3xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
+              <h3 className="text-xl font-bold text-[#132a1c] mb-2">Send a Message</h3>
+              <p className="text-[#3a5a46] text-xs sm:text-sm mb-6">
                 Fill out the form below to send a direct message. I'll get back to you promptly.
               </p>
 
-              {formSubmitted ? (
-                <div className="py-12 flex flex-col items-center justify-center text-center space-y-4 bg-[#f4f1ea]/10 border border-[#f4f1ea]/30 rounded-2xl p-6 animate-fadeIn">
-                  <div className="w-14 h-14 rounded-full bg-[#f4f1ea] text-[#070d1d] flex items-center justify-center font-bold">
-                    <CheckCircle2 className="w-8 h-8" />
-                  </div>
-                  <h4 className="text-lg font-bold text-[#f4f1ea]">Message Sent Successfully!</h4>
-                  <p className="text-xs text-slate-300 max-w-sm">
-                    Thank you for reaching out. Your message has been transmitted to {personalInfo.name}.
-                  </p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div>
-                    <label className="block text-xs font-medium text-slate-300 mb-1.5">Your Name</label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Recruiter or Collaborator"
-                      className="w-full bg-[#16254a] border border-[#f4f1ea]/20 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#f4f1ea] transition-colors"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-medium text-slate-300 mb-1.5">Your Email</label>
-                    <input
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="name@organization.com"
-                      className="w-full bg-[#16254a] border border-[#f4f1ea]/20 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#f4f1ea] transition-colors"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-medium text-slate-300 mb-1.5">Your Message</label>
-                    <textarea
-                      required
-                      rows={5}
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Discussing opportunities, projects, or collaborations..."
-                      className="w-full bg-[#16254a] border border-[#f4f1ea]/20 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#f4f1ea] transition-colors resize-none"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#f4f1ea] hover:bg-slate-200 text-[#070d1d] font-bold text-sm shadow-lg transition-all"
+              <AnimatePresence mode="wait">
+                {formSubmitted ? (
+                  <motion.div
+                    key="submitted"
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    transition={{ duration: 0.25, ease: EXECUTIVE_EASE }}
+                    className="py-12 flex flex-col items-center justify-center text-center space-y-4 bg-[#d9efe0]/70 border border-[#a8d5ba] rounded-2xl p-6"
                   >
-                    <Send className="w-4 h-4" />
-                    <span>Send Message</span>
-                  </button>
-                </form>
-              )}
+                    <motion.div
+                      initial={{ scale: 0.5 }}
+                      animate={{ scale: 1 }}
+                      transition={{ type: 'spring', stiffness: 360, damping: 20 }}
+                      className="w-14 h-14 rounded-full bg-[#245c3d] text-white flex items-center justify-center font-bold"
+                    >
+                      <CheckCircle2 className="w-8 h-8" />
+                    </motion.div>
+                    <h4 className="text-lg font-bold text-[#132a1c]">Message Sent Successfully!</h4>
+                    <p className="text-xs text-[#3a5a46] max-w-sm">
+                      Thank you for reaching out. Your message has been transmitted to {personalInfo.name}.
+                    </p>
+                  </motion.div>
+                ) : (
+                  <motion.form
+                    key="form"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    onSubmit={handleSubmit}
+                    className="space-y-4"
+                  >
+                    <div>
+                      <label className="block text-xs font-medium text-[#3a5a46] mb-1.5">Your Name</label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        placeholder="Recruiter or Collaborator"
+                        className="w-full bg-white border border-[#cfe3d5] rounded-xl px-4 py-3 text-[#132a1c] placeholder-[#587a64]/60 text-sm focus:outline-none focus:border-[#245c3d] transition-colors"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-[#3a5a46] mb-1.5">Your Email</label>
+                      <input
+                        type="email"
+                        required
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="name@organization.com"
+                        className="w-full bg-white border border-[#cfe3d5] rounded-xl px-4 py-3 text-[#132a1c] placeholder-[#587a64]/60 text-sm focus:outline-none focus:border-[#245c3d] transition-colors"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-[#3a5a46] mb-1.5">Your Message</label>
+                      <textarea
+                        required
+                        rows={5}
+                        value={formData.message}
+                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                        placeholder="Discussing opportunities, projects, or collaborations..."
+                        className="w-full bg-white border border-[#cfe3d5] rounded-xl px-4 py-3 text-[#132a1c] placeholder-[#587a64]/60 text-sm focus:outline-none focus:border-[#245c3d] transition-colors resize-none"
+                      />
+                    </div>
+
+                    <motion.button
+                      whileHover={{ y: -1.5 }}
+                      whileTap={{ scale: 0.98 }}
+                      type="submit"
+                      className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#245c3d] hover:bg-[#1c4a31] text-white font-bold text-sm shadow-sm transition-colors"
+                    >
+                      <Send className="w-4 h-4" />
+                      <span>Send Message</span>
+                    </motion.button>
+                  </motion.form>
+                )}
+              </AnimatePresence>
             </div>
-          </div>
-
+          </motion.div>
         </div>
-
       </div>
     </section>
   );

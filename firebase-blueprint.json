@@ -1,0 +1,135 @@
+{
+  "entities": {
+    "PortfolioProfile": {
+      "title": "PortfolioProfile",
+      "description": "Public portfolio profile details editable strictly by the verified owner.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the portfolio owner.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified owner email address.",
+          "maxLength": 120
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name shown in hero, navbar, and footer.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "description": "Professional headline.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "tagline": {
+          "type": "string",
+          "description": "Domain specialization tagline.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "summary": {
+          "type": "string",
+          "description": "Executive summary shown in the hero section.",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Public contact email displayed on portfolio.",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "description": "Public contact phone number.",
+          "minLength": 3,
+          "maxLength": 32
+        },
+        "location": {
+          "type": "string",
+          "description": "Current location and relocation status.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "nationality": {
+          "type": "string",
+          "description": "Nationality.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "dob": {
+          "type": "string",
+          "description": "Date of birth string.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "availability": {
+          "type": "string",
+          "description": "Notice period / availability.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "linkedin": {
+          "type": "string",
+          "description": "LinkedIn profile URL.",
+          "minLength": 8,
+          "maxLength": 240,
+          "pattern": "^https://.*"
+        },
+        "github": {
+          "type": "string",
+          "description": "GitHub profile URL.",
+          "minLength": 8,
+          "maxLength": 240,
+          "pattern": "^https://.*"
+        },
+        "resumePath": {
+          "type": "string",
+          "description": "Relative or HTTPS path to the resume PDF.",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last owner update."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "ownerEmail",
+        "name",
+        "title",
+        "tagline",
+        "summary",
+        "email",
+        "phone",
+        "location",
+        "nationality",
+        "dob",
+        "availability",
+        "linkedin",
+        "github",
+        "resumePath",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/portfolio/{docId}": {
+      "schema": {
+        "$ref": "#/entities/PortfolioProfile"
+      },
+      "description": "Stores the singleton live portfolio profile document at /portfolio/profile."
+    }
+  }
+}
