@@ -2,6 +2,27 @@
 
 A modern, executive portfolio web application built for **Anakha R.**, an Artificial Intelligence Postgraduate (MSc AI — University 3rd Rank Holder) and Electronics Graduate (BSc Electronics — University 7th Rank Holder), featuring real-time cloud editing, live GitHub telemetry, interactive 3D visuals, and an embedded Minimax AI strategy game.
 
+**Live Portfolio:** [https://ais-pre-5zz2zdwiecyx3h6rm5bwq6-1013468386222.asia-east1.run.app](https://ais-pre-5zz2zdwiecyx3h6rm5bwq6-1013468386222.asia-east1.run.app)
+
+---
+
+## Visual Preview
+
+### Hero & 3D Ambient Canvas
+![Hero Overview](public/screenshots/01-hero-overview.png)
+
+### Featured AI, NLP & IoT Projects
+![Projects Showcase](public/screenshots/02-projects-showcase.png)
+
+### Live GitHub Contributions Heatmap & Repository Telemetry
+![GitHub Activity Heatmap](public/screenshots/03-github-activity.png)
+
+### Minimax Alpha-Beta Connect-4 AI Strategy Arena
+![Minimax Connect-4 AI Arena](public/screenshots/05-minimax-ai-arena.png)
+
+### Certifications & Google Badges
+![Certifications and Google Badges](public/screenshots/04-certifications-badges.png)
+
 ---
 
 ## Key Features
@@ -42,7 +63,8 @@ A modern, executive portfolio web application built for **Anakha R.**, an Artifi
 
 ```text
 ├── public/
-│   └── assets/aistudio/          # Personal emblem & resume PDF assets
+│   ├── assets/aistudio/          # Personal emblem & resume PDF assets
+│   └── screenshots/              # Reference UI screenshots for GitHub & OpenGraph preview
 ├── src/
 │   ├── components/
 │   │   ├── About.tsx             # Interdisciplinary AI & Electronics profile
