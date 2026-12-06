@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Play, Cpu, SlidersHorizontal, Eye, Languages, ArrowUpRight, Mic, Volume2 } from 'lucide-react';
+import { Play, Cpu, SlidersHorizontal, Eye, Languages, ArrowUpRight, Mic, Volume2, Newspaper } from 'lucide-react';
 import {
   sectionContainerVariants,
   fadeUpItemVariants,
@@ -8,10 +8,16 @@ import {
   STANDARD_EASE,
 } from './motionPrimitives';
 import { studioAudio } from '../utils/studioAudio';
+import type { AiPulseFilter, AiPulsePayloadClient } from './DailyAIPulseModal';
 
 interface AILabSectionProps {
   onLaunchGame: () => void;
   onLaunchTranslator: () => void;
+  aiPulseData: AiPulsePayloadClient | null;
+  aiPulseLoading: boolean;
+  aiPulseError: string | null;
+  onOpenAiPulse: (filter?: AiPulseFilter) => void;
+  onRetryAiPulse: () => void;
 }
 
 const MINI_PREVIEW: Array<Array<0 | 1 | 2>> = [
@@ -33,7 +39,20 @@ const SUPPORTED_LANG_PAIRS = [
 export const AILabSection: React.FC<AILabSectionProps> = ({
   onLaunchGame,
   onLaunchTranslator,
+  aiPulseData,
+  aiPulseLoading,
+  aiPulseError,
+  onOpenAiPulse,
+  onRetryAiPulse,
 }) => {
+  const [pulseFilter, setPulseFilter] = useState<AiPulseFilter>('all');
+
+  const previewHeadlines = useMemo(() => {
+    const items = aiPulseData?.items ?? [];
+    const filtered = pulseFilter === 'all' ? items : items.filter((item) => item.stream === pulseFilter);
+    return filtered.slice(0, 4);
+  }, [aiPulseData, pulseFilter]);
+
   return (
     <section id="ai-lab" className="py-20 relative bg-white dark:bg-[#0B0D10] transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
@@ -244,6 +263,150 @@ export const AILabSection: React.FC<AILabSectionProps> = ({
               <span>10 Target Languages</span>
               <span className="text-[#2563EB] dark:text-[#3B82F6] font-semibold">Launch →</span>
             </div>
+          </motion.div>
+        </motion.div>
+
+        {/* Compact Daily AI Pulse Card (Research & Builder Feeds + Search-Grounded Trends) */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_CONFIG}
+          variants={sectionContainerVariants}
+          className="surface border border-[#E5E7EB] dark:border-[#222730] rounded-3xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+        >
+          <motion.div variants={fadeUpItemVariants} className="lg:col-span-5 space-y-4">
+            <p className="text-xs font-mono font-semibold text-[#2563EB] dark:text-[#3B82F6]">
+              Daily AI Briefing · Research &amp; Industry
+            </p>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#111317] dark:text-[#F8F9FA] tracking-tight text-balance">
+              Today&apos;s{' '}
+              <span className="font-editorial italic font-normal text-[#2563EB] dark:text-[#3B82F6]">
+                AI Pulse
+              </span>
+            </h3>
+            <p className="text-xs sm:text-sm text-[#525866] dark:text-[#A1A8B3] leading-relaxed">
+              Daily-cached headlines combining Hugging Face Papers, arXiv, Hacker News AI, and search-grounded industry trends.
+            </p>
+
+            {/* Interactive Stream Filter */}
+            <div
+              role="tablist"
+              aria-label="Filter Daily AI Pulse preview"
+              className="inline-flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-[#0B0D10] border border-[#E5E7EB] dark:border-[#222730]"
+            >
+              {[
+                { id: 'all' as const, label: 'All' },
+                { id: 'research' as const, label: 'Research' },
+                { id: 'industry' as const, label: 'Trends' },
+              ].map((tab) => {
+                const active = pulseFilter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => {
+                      studioAudio.playTick();
+                      setPulseFilter(tab.id);
+                    }}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                      active
+                        ? 'bg-[#2563EB] dark:bg-[#3B82F6] text-white'
+                        : 'text-[#525866] dark:text-[#A1A8B3] hover:text-[#111317] dark:hover:text-[#F8F9FA]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="pt-1">
+              <motion.button
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                type="button"
+                onClick={() => {
+                  studioAudio.playPop();
+                  onOpenAiPulse(pulseFilter);
+                }}
+                data-cursor-label="AI Pulse"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-[#0B0D10] border border-[#E5E7EB] dark:border-[#222730] hover:border-[#2563EB] dark:hover:border-[#3B82F6] text-[#111317] dark:text-[#F8F9FA] font-bold text-xs shadow-sm transition-colors whitespace-nowrap"
+              >
+                <Newspaper className="w-4 h-4 text-[#2563EB] dark:text-[#3B82F6]" />
+                <span>Open Full Digest</span>
+                <ArrowUpRight className="w-4 h-4 text-[#2563EB] dark:text-[#3B82F6]" />
+              </motion.button>
+            </div>
+          </motion.div>
+
+          <motion.div
+            variants={fadeUpItemVariants}
+            className="lg:col-span-7 bg-white dark:bg-[#0B0D10] border border-[#E5E7EB] dark:border-[#222730] rounded-2xl p-5 shadow-sm divide-y divide-[#E5E7EB]/80 dark:divide-[#222730]/80"
+          >
+            {aiPulseLoading && previewHeadlines.length === 0 && (
+              <div className="space-y-4 py-1">
+                {[0, 1, 2, 3].map((idx) => (
+                  <div key={idx} className="space-y-1.5 py-1.5">
+                    <div className="h-3.5 w-11/12 rounded bg-[#E5E7EB] dark:bg-[#222730]" />
+                    <div className="h-2.5 w-1/3 rounded bg-[#F3F4F6] dark:bg-[#12151A]" />
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {!aiPulseLoading && aiPulseError && previewHeadlines.length === 0 && (
+              <div className="py-6 text-center space-y-2.5">
+                <p className="text-xs text-[#525866] dark:text-[#A1A8B3]">{aiPulseError}</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    studioAudio.playTick();
+                    onRetryAiPulse();
+                  }}
+                  className="px-3.5 py-1.5 rounded-lg bg-[#2563EB] text-white text-xs font-semibold hover:bg-[#1D4ED8] transition-colors"
+                >
+                  Retry Feed
+                </button>
+              </div>
+            )}
+
+            {!aiPulseLoading && !aiPulseError && previewHeadlines.length === 0 && (
+              <div className="py-6 text-center text-xs text-[#525866] dark:text-[#A1A8B3]">
+                No headlines currently cached in this stream.
+              </div>
+            )}
+
+            {previewHeadlines.map((item) => (
+              <a
+                key={item.id}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                referrerPolicy="no-referrer"
+                onClick={() => studioAudio.playTick()}
+                className="group py-3 first:pt-1 last:pb-1 flex items-start justify-between gap-3 hover:text-[#2563EB] dark:hover:text-[#3B82F6] transition-colors"
+              >
+                <div className="min-w-0 space-y-1">
+                  <p className="text-sm font-semibold text-[#111317] dark:text-[#F8F9FA] group-hover:text-[#2563EB] dark:group-hover:text-[#3B82F6] transition-colors leading-snug line-clamp-2">
+                    {item.title}
+                  </p>
+                  <div className="flex items-center gap-2 text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
+                    <span className="font-medium text-[#525866] dark:text-[#A1A8B3] truncate">
+                      {item.source}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="whitespace-nowrap">
+                      {item.stream === 'industry' ? 'Trend' : 'Research'}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-mono tabular-nums whitespace-nowrap">{item.publishedAt}</span>
+                  </div>
+                </div>
+                <ArrowUpRight className="w-4 h-4 shrink-0 mt-0.5 text-[#9CA3AF] group-hover:text-[#2563EB] dark:group-hover:text-[#3B82F6] transition-colors" />
+              </a>
+            ))}
           </motion.div>
         </motion.div>
       </div>

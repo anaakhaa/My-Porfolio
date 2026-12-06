@@ -25,6 +25,11 @@ import { EditProfileModal } from './components/EditProfileModal';
 import { OwnerAuthModal } from './components/OwnerAuthModal';
 import { ConnectFourGameModal } from './components/ConnectFourGameModal';
 import { LiveTranslatorModal } from './components/LiveTranslatorModal';
+import {
+  DailyAIPulseModal,
+  type AiPulseFilter,
+  type AiPulsePayloadClient,
+} from './components/DailyAIPulseModal';
 import { OwnerInboxModal } from './components/OwnerInboxModal';
 import { ProjectModal } from './components/ProjectModal';
 import { FloatingGuideIsland } from './components/FloatingGuideIsland';
@@ -53,6 +58,12 @@ export default function App() {
   const [ownerInboxModalOpen, setOwnerInboxModalOpen] = useState(false);
   const [gameModalOpen, setGameModalOpen] = useState(false);
   const [translatorModalOpen, setTranslatorModalOpen] = useState(false);
+  const [aiPulseModalOpen, setAiPulseModalOpen] = useState(false);
+  const [aiPulseInitialFilter, setAiPulseInitialFilter] = useState<AiPulseFilter>('all');
+  const [aiPulseData, setAiPulseData] = useState<AiPulsePayloadClient | null>(null);
+  const [aiPulseLoading, setAiPulseLoading] = useState(true);
+  const [aiPulseRefreshing, setAiPulseRefreshing] = useState(false);
+  const [aiPulseError, setAiPulseError] = useState<string | null>(null);
   const [theEndModalOpen, setTheEndModalOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
@@ -133,6 +144,35 @@ export default function App() {
       return next;
     });
   };
+
+  const loadAiPulse = async (forceRefresh = false) => {
+    if (forceRefresh) {
+      setAiPulseRefreshing(true);
+    } else {
+      setAiPulseLoading(true);
+    }
+    setAiPulseError(null);
+
+    try {
+      const response = await fetch(forceRefresh ? '/api/ai-pulse?refresh=1' : '/api/ai-pulse');
+      if (!response.ok) {
+        throw new Error('Unable to load today’s AI pulse right now.');
+      }
+      const payload = (await response.json()) as AiPulsePayloadClient;
+      setAiPulseData(payload);
+    } catch (err) {
+      setAiPulseError(
+        err instanceof Error ? err.message : 'Unable to load today’s AI pulse right now.'
+      );
+    } finally {
+      setAiPulseLoading(false);
+      setAiPulseRefreshing(false);
+    }
+  };
+
+  useEffect(() => {
+    void loadAiPulse(false);
+  }, []);
 
   // Track Firebase Google Auth state (visitors can sign in for endorsements/phrasebook; owner unlocks studio tools)
   useEffect(() => {
@@ -261,6 +301,16 @@ export default function App() {
           <AILabSection
             onLaunchGame={() => setGameModalOpen(true)}
             onLaunchTranslator={() => setTranslatorModalOpen(true)}
+            aiPulseData={aiPulseData}
+            aiPulseLoading={aiPulseLoading}
+            aiPulseError={aiPulseError}
+            onOpenAiPulse={(filter = 'all') => {
+              setAiPulseInitialFilter(filter);
+              setAiPulseModalOpen(true);
+            }}
+            onRetryAiPulse={() => {
+              void loadAiPulse(true);
+            }}
           />
 
           <Certifications />
@@ -378,6 +428,20 @@ export default function App() {
           isOpen={translatorModalOpen}
           onClose={() => setTranslatorModalOpen(false)}
           user={currentUser}
+        />
+
+        {/* Daily AI Pulse Digest Modal */}
+        <DailyAIPulseModal
+          isOpen={aiPulseModalOpen}
+          onClose={() => setAiPulseModalOpen(false)}
+          data={aiPulseData}
+          loading={aiPulseLoading}
+          refreshing={aiPulseRefreshing}
+          error={aiPulseError}
+          initialFilter={aiPulseInitialFilter}
+          onRefresh={() => {
+            void loadAiPulse(true);
+          }}
         />
 
         {/* Shared Project Detail Modal */}

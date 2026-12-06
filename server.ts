@@ -18,6 +18,7 @@ import {
   updateInquiryStatus,
 } from './src/db/portfolioRepo.ts';
 import { OWNER_EMAIL, requireAuth, requireOwner, type AuthRequest } from './src/middleware/auth.ts';
+import { getDailyAiPulse } from './src/services/aiPulseService.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
@@ -362,6 +363,18 @@ app.delete('/api/translations/:id', requireAuth, async (req: AuthRequest, res) =
   } catch (error) {
     console.error('DELETE /api/translations/:id error:', error);
     res.status(500).json({ error: 'Unable to delete translation note.' });
+  }
+});
+
+// Cached Daily AI Pulse (Research & Builder Feeds + Gemini Search-Grounded Trends)
+app.get('/api/ai-pulse', async (req, res) => {
+  try {
+    const forceRefresh = req.query.refresh === '1';
+    const payload = await getDailyAiPulse(forceRefresh);
+    res.json(payload);
+  } catch (error) {
+    console.error('GET /api/ai-pulse error:', error);
+    res.status(502).json({ error: 'Unable to fetch daily AI pulse right now.' });
   }
 });
 

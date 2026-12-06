@@ -80,6 +80,16 @@ Filterable credential gallery showcasing 28 verified certifications and digital 
 
 ---
 
+### 9. Today's AI Pulse — Daily Research & Industry Headlines
+A compact **Daily AI Pulse** briefing integrated inside the **AI Lab** section alongside an on-demand **Full Digest** modal:
+- **Hybrid Real-Data Pipeline**: Combines **Hugging Face Daily Papers**, **arXiv (`cs.AI` / `cs.CL`)**, **Google AI Blog RSS**, **Hacker News AI**, and **Gemini Search Grounding** (`@google/genai`) through a server-side aggregator (`/api/ai-pulse`).
+- **Crisp Headlines & Verified Links**: Displays clean headlines with unboxed `Source · Stream · Date` metadata and verified external URLs across `All`, `Research`, and `Trends` filters.
+- **12-Hour Server Caching**: Caches aggregated feeds on the Express backend with a 12-hour TTL and manual refresh cooldown for instant page loads.
+
+![Today's AI Pulse Daily Briefing](public/screenshots/08-daily-ai-pulse.png)
+
+---
+
 ## Core Capabilities & Special Features
 
 | Feature | Engineering Summary | Signature Highlight |
@@ -91,6 +101,7 @@ Filterable credential gallery showcasing 28 verified certifications and digital 
 | **Comfort Preferences Drawer** | Accessible header popover with persistent user preferences | Independent ARIA-compliant toggles for Sound, Motion, Chico, and Large Pointer. |
 | **"The End" Wrap-Up Modal** | End-of-page analytical reflection dialog | Computes real scrolled metres, session duration, and companion blink telemetry. |
 | **Minimax Alpha-Beta Arena** | In-browser Connect-4 adversarial search AI | Pruning node telemetry, per-column evaluation badges, and 3 depth levels. |
+| **Today's AI Pulse** | Hybrid daily AI headlines in AI Lab + Full Digest modal | Combines Hugging Face Papers, arXiv, Google AI Blog, HN AI, and Gemini Search Grounding with 12h server cache. |
 | **Live Speech Recruiter Translator** | Multilingual voice-to-voice translation modal | Real-time speech capture and synthesis for international interviews. |
 | **vCard & Dynamic QR Export** | Instant `.vcf` contact download and scannable QR card | One-tap mobile contact saving directly from the Hero and Contact sections. |
 | **Owner-Only Live CMS** | Firebase Authentication + Cloud Firestore content editing | Restricted Google Sign-In enabling live profile updates and contact inbox review. |
@@ -104,7 +115,7 @@ Filterable credential gallery showcasing 28 verified certifications and digital 
 - **Motion System**: Framer Motion (`framer-motion`) with spring physics and `prefers-reduced-motion` support
 - **Procedural Audio**: Native Web Audio API (`AudioContext`, oscillators, LFO flutter, and biquad filtering)
 - **Cloud & Persistence**: Google Firebase Authentication & Cloud Firestore with audited security rules
-- **Live Integrations**: GitHub REST API (`api.github.com/users/anaakhaa`) and GitHub Contributions API
+- **AI & Live Integrations**: `@google/genai` (Server-Side Search Grounding & Gemini Live Translate), GitHub REST/Contributions APIs, Hugging Face Daily Papers API, arXiv Atom API, Google AI Blog RSS, and Hacker News Algolia API
 
 ---
 
@@ -121,6 +132,7 @@ Filterable credential gallery showcasing 28 verified certifications and digital 
 │       ├── 05-minimax-ai-arena.png
 │       ├── 06-comfort-settings-accessibility.png
 │       ├── 07-the-end-wrapup-modal.png
+│       ├── 08-daily-ai-pulse.png
 │       ├── hero-blueprint-mascot-demo.gif
 │       ├── floating-guide-sleep-demo.gif
 │       ├── portfolio-hero-walkthrough.mp4
@@ -129,12 +141,13 @@ Filterable credential gallery showcasing 28 verified certifications and digital 
 │   ├── components/
 │   │   ├── About.tsx                      # Interdisciplinary AI + Electronics overview
 │   │   ├── Achievements.tsx               # State innovation honors, hackathons & languages
-│   │   ├── AILabSection.tsx               # Interactive Minimax AI Arena & Translator launcher
+│   │   ├── AILabSection.tsx               # Minimax AI Arena, Translator & Today's AI Pulse card
 │   │   ├── BentoPortfolio.tsx             # Compact Bento-grid overview
 │   │   ├── Certifications.tsx             # Filterable credentials & Google Badges
 │   │   ├── ComfortSettingsPopover.tsx     # Accessibility & comfort preferences drawer
 │   │   ├── ConnectFourGameModal.tsx       # Minimax Alpha-Beta Connect-4 arena
 │   │   ├── Contact.tsx                    # Contact form, vCard (.vcf) export & QR card
+│   │   ├── DailyAIPulseModal.tsx          # On-demand Daily AI Pulse full digest modal
 │   │   ├── EditProfileModal.tsx           # Owner-only Firestore profile editor
 │   │   ├── Education.tsx                  # MSc AI (3rd Rank) & BSc Electronics (7th Rank)
 │   │   ├── EndorsementsSection.tsx        # Mentor & collaborator feedback cards
@@ -161,6 +174,8 @@ Filterable credential gallery showcasing 28 verified certifications and digital 
 │   │   └── VCardQrCard.tsx                # Dynamic vCard QR generator
 │   ├── data/
 │   │   └── portfolioData.ts               # Canonical portfolio content & TypeScript models
+│   ├── services/
+│   │   └── aiPulseService.ts              # 12h cached Research + Search-Grounded AI news service
 │   ├── utils/
 │   │   ├── connectFourAI.ts               # Alpha-Beta Minimax search engine
 │   │   ├── gameAudio.ts                   # Procedural game audio synthesizer
@@ -169,6 +184,7 @@ Filterable credential gallery showcasing 28 verified certifications and digital 
 │   ├── firebase.ts                        # Firebase client initialization
 │   ├── App.tsx                            # Root state, theme, audio & modal orchestrator
 │   └── main.tsx                           # Application entry point
+├── server.ts                              # Express API, WebSocket Live Translate & /api/ai-pulse
 ├── firebase-blueprint.json                # Firestore data schema blueprint
 ├── firestore.rules                        # Firestore security rules
 └── vite.config.ts                         # Vite build configuration
