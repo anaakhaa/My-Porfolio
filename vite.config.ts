@@ -34,6 +34,7 @@ export default defineConfig(() => {
       },
     },
     build: {
+      sourcemap: false,
       chunkSizeWarningLimit: 600,
       rolldownOptions: {
         output: {
@@ -46,10 +47,6 @@ export default defineConfig(() => {
               {
                 name: 'vendor-motion',
                 test: /node_modules[\\/](framer-motion|motion-dom|motion-utils)/,
-              },
-              {
-                name: 'vendor-three',
-                test: /node_modules[\\/]three/,
               },
               {
                 name: 'vendor-firebase',
