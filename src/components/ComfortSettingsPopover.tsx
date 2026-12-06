@@ -157,8 +157,8 @@ export const ComfortSettingsPopover: React.FC<ComfortSettingsPopoverProps> = ({
 
             <ComfortToggleRow
               id="comfort-guide"
-              label="Guide"
-              description="The floating guide eyes follow you around the page. If that feels distracting, send it off. You can call it back here."
+              label="Chico (Guide)"
+              description="Chico's floating guide eyes follow you around the page. If that feels distracting, send him off. You can call him back here."
               checked={mascotEnabled}
               onToggle={onToggleMascot}
             />

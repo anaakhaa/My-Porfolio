@@ -6,68 +6,104 @@ A modern, high-craft executive portfolio web application built for **Anakha R.**
 
 ---
 
-## Visual Preview
+## Visual Previews & Feature Demonstrations
 
-### Interactive Blueprint Hero & AI Philosophy Card
-- **Architectural Blueprint Headline**: Designer `#F8F9FA · surface` inspector tag, dotted typography guidelines, interactive blueprint bounding box with 8 resize handles around `intelligent systems`, and an animated pixel AI engineering robot mascot on top that sparks when clicked.
-- **AI Theory & Philosophy Card**: Minimalist editorial card showcasing authentic quotes by famous thinkers (Dijkstra, Andrew Ng, Stephen Hawking, Albert Einstein, Arthur C. Clarke, Niels Bohr) rotating automatically every 15 seconds.
+### 1. Interactive Architectural Blueprint Hero & AI Mascot
+An interactive CAD/Figma-style hero layout with an active inspection chip (`#F8F9FA · surface`), dotted baseline guideline, and an interactive blueprint bounding box (`340 × 52`) with corner resize handles around `intelligent systems`. An animated pixel AI engineering robot mascot sits on the top edge, tinkering with miniature tools and reacting with spark particles when clicked.
 
-### Floating Dynamic-Island Guide & 1-Minute Sleep Effect
-- **Cursor-Tracking Dynamic Island**: Floating capsule pill displaying the current section, circular scroll progress ring, and responsive eyes that track the cursor.
-- **1-Minute Idle Sleep & Wakeup Effect**: When the page is idle for 1 minute without mouse movement, scrolling, or interaction, the guide's eyes smoothly close into sleeping slits `( — — )` with animated floating `z` indicators.
-- **Cartoon "*Snore* Mimimimimimimi" Sound Effect**: Procedural synthesized Web Audio sound featuring a low comic inhale snore followed by rapid descending `"mi-mi-mi-mi-mi-mi"` vocalized whistle pulses, transitioning back to open eyes with a cheerful wake chime as soon as user activity resumes.
-- **Interactive Multi-Mode Guide**: Quick access to a guided section tour, categorized Q&A topics ("Ask Guide"), email copying, and direct resume access.
+![Hero Blueprint & AI Mascot Demo](public/screenshots/hero-blueprint-mascot-demo.gif)
 
-### Accessibility & Comfort Controls
-- **Accessible Top Navigation**: Quick-access **Accessibility** button in the header opening a dedicated Comfort Settings popover.
-- **Customizable Preferences**:
-  - **Sound**: Little procedural audio cues (ping, tick, whoosh, bubble chime, cartoon snore).
-  - **Motion**: Switch off automatic movement and respect sensitive viewports (`prefers-reduced-motion`).
-  - **Guide**: Toggle the floating companion on or off with an instant recall switch.
-  - **Large Pointer**: Enhanced high-visibility tactile cursor ring with contextual hover labels.
-  - **Screen-Reader Assured**: High-contrast ratios, semantic HTML landmarks, and live aria labels.
-
-### "The End" Page Wrap-Up Modal
-- **Smart End-of-Page Detection**: Automatically invites visitors when reaching the bottom of the page or clicking "The end" in the footer.
-- **Real-Time Session Telemetry**:
-  - Live session duration timer (minutes and seconds).
-  - Scrolled distance calculated in real-world meters from page interactions.
-  - Total organic companion blink counter.
-  - 5 cycling editorial highlights with an interactive progress tab strip.
-  - Feedback quick-actions ("Yes, obvious", "Not quite", "Surprise me").
-
-### Interactive AI Lab & Strategic Engineering
-- **Minimax AI Strategy Arena (Connect-4)**: 6×7 interactive Connect-4 game powered by Minimax search with Alpha-Beta pruning, center-first move ordering, three difficulty levels (*Casual D2*, *Tactical D4*, *Grandmaster D6*), evaluation telemetry, and per-column readouts.
-- **Live Multilingual Speech Translator**: Real-time recruiter speech-to-speech translation modal for global hiring teams.
-- **Digital vCard (.vcf) & QR Code**: One-tap downloadable contact card with embedded QR code generator for instant mobile contact saving.
-
-### Owner-Only Live In-Browser Management
-- **Google Sign-In Access**: Discretely accessible via the footer (or `?owner=1`), authenticated against Firebase Auth to verify `anakharejaniremesh227@gmail.com`.
-- **Cloud Firestore Persistence**: Verified owner can edit personal info, bios, relocation availability, and contact coordinates in real time.
+> **Video Walkthrough:** [Watch full Hero Walkthrough Video](public/screenshots/portfolio-hero-walkthrough.mp4)
 
 ---
 
-## Integrations
+### 2. Chico — Floating Dynamic-Island Guide & 1-Minute Sleep Effect
+A floating navigation companion named **Chico** that tracks the viewport section, displays a circular yellow scroll progress ring, and follows the cursor with organic eye movements.
 
-| Integration | Purpose | Details |
+- **1-Minute Idle Sleep Mode**: When no cursor movement, scroll, or keypress occurs for 1 minute (60 seconds), Chico's eyes smoothly close into sleeping slits `( — — )` while animated yellow `z` indicators float gently upward.
+- **Cartoon "*Snore* Mimimimimimimi" Audio**: Plays a procedurally synthesized cartoon sleeping sound effect (low fluttering inhale snore + descending `"mi-mi-mi-mi-mi-mi"` vocalized whistle pulses) that cycles softly while asleep, followed by a cheerful wake chime as soon as you move your mouse or scroll.
+
+![Floating Guide Sleep Mode Demo](public/screenshots/floating-guide-sleep-demo.gif)
+
+> **Video Demonstration:** [Watch Guide Sleep & Wake Video Clip](public/screenshots/floating-guide-sleep-demo.mp4)
+
+---
+
+### 3. Accessibility & Comfort Settings Drawer
+A dedicated accessibility popover accessible directly from the top navigation bar, allowing visitors to tailor the experience to their sensory preferences:
+- **Sound Toggle**: Toggles procedural audio cues (ping, tick, whoosh, bubble chime, cartoon snore).
+- **Motion Toggle**: Disables automatic motion for motion-sensitive visitors (`prefers-reduced-motion`).
+- **Guide Companion Toggle**: Allows summoning or dismissing the floating island companion with an instant recall switch.
+- **Large Pointer**: Enlarges the tactile cursor ring with contextual interaction labels (`TactileCursor.tsx`).
+
+![Accessibility Comfort Settings](public/screenshots/06-comfort-settings-accessibility.png)
+
+---
+
+### 4. "The End" Page Wrap-Up Modal
+Triggered either upon reaching the bottom of the page or by clicking **The end** in the footer.
+- **Session Duration Timer**: Counts exact minutes and seconds spent reviewing the portfolio.
+- **Scrolled Distance in Meters**: Measures actual physical meters scrolled across the page layout.
+- **Organic Blink Counter**: Tracks the total number of times the companion eyes blinked during your visit.
+- **Cycling Highlights**: 5 editorial snapshot cards with interactive tab progress indicators.
+- **Feedback Quick Actions**: One-click responses (*Yes, obvious*, *Not quite*, *Surprise me*).
+
+---
+
+### 5. Minimax Alpha-Beta Connect-4 AI Strategy Game
+An embedded strategic gaming arena featuring a 6×7 Connect-4 opponent powered by Minimax search with Alpha-Beta pruning, three selectable difficulty levels (*Casual D2*, *Tactical D4*, *Grandmaster D6*), evaluation telemetry, and synthesized sound effects.
+
+![Minimax Connect-4 AI Arena](public/screenshots/05-minimax-ai-arena.png)
+
+---
+
+### 6. Featured AI, NLP, IoT & Full-Stack Projects
+Detailed technical showcase of production and research systems, including **ContextIQ** (Contextual Harm & Risk Detection with BERT/RoBERTa), **QuadBite** (Hyperlocal Campus Logistics Platform with Firebase & Google Maps), and **LoRa Smart Agriculture Telemetry**.
+
+![Featured Projects Showcase](public/screenshots/02-projects-showcase.png)
+
+---
+
+### 7. Live GitHub Heatmap & Telemetry
+Real-time integration with the GitHub API displaying commit frequency, active repositories, language distributions, and multi-year contribution heatmaps.
+
+![Live GitHub Contributions Heatmap](public/screenshots/03-github-activity.png)
+
+---
+
+### 8. Verified Google Badges & Technical Credentials
+Filterable credential gallery highlighting verified badges from Google (*Generative AI Leader, Apps, Agents*), Infosys Springboard, Coursera, and national state innovation honors (K-DISC Winner).
+
+![Certifications and Google Badges](public/screenshots/04-certifications-badges.png)
+
+---
+
+## Special Features Matrix
+
+| Feature | Description | Highlight / Innovation |
 | :--- | :--- | :--- |
-| **Firebase Authentication** | Owner verification | Google Sign-In (`signInWithPopup`) restricted to the verified portfolio owner (`anakharejaniremesh227@gmail.com`). |
-| **Cloud Firestore** | Live portfolio data & endorsements | Real-time `onSnapshot` listener and `setDoc` mutations on `/portfolio/profile` and endorsements collection. |
-| **Web Audio API** | Zero-asset audio synthesis | Synthesized sound cues in `src/utils/studioAudio.ts` (bubble chimes, pings, pops, whooshes, and cartoon snore mimimi). |
-| **GitHub REST API** | Live developer telemetry | Fetches public repositories, language distribution, and profile metrics from `api.github.com/users/anaakhaa`. |
-| **GitHub Contributions API** | Multi-year activity heatmap | Visualizes historical daily contributions and commit activity across recent years. |
-| **EmailJS & FormSubmit** | Contact messaging | Handles recruiter and visitor inquiries with direct email delivery and client-side validation. |
+| **Blueprint Hero Headline** | Interactive Figma/IDE-style text bounding box with handles | Live pixel AI engineering robot companion tinkering with animated sparks on click. |
+| **AI Philosophy Quote Card** | Rotating quote card with authentic thoughts from historical figures | Displays quotes from Dijkstra, Hawking, Einstein, Andrew Ng, Clarke, and Bohr every 15s. |
+| **Chico (Dynamic-Island Guide)** | Floating capsule with section label and circular progress ring | Eyes follow cursor with organic blinking and 3 modes: Tour, Ask Chico, and Contact. |
+| **1-Min Idle Sleep Effect** | Automatic sleep state after 60s of page inactivity | Chico's eyes smoothly close into sleeping slits `( — — )` with animated floating `z` indicators. |
+| **Cartoon Snore Audio** | Procedural Web Audio "*Snore* Mimimimimimimi" effect | Inhale flutter snore followed by rapid descending `"mi-mi-mi-mi-mi-mi"` whistle pulses. |
+| **Comfort Settings Drawer** | Comprehensive accessibility panel in header | Independent toggles for Sound, Motion, Chico (guide mascot), and Large Pointer with ARIA compliance. |
+| **"The End" Wrap-Up Modal** | Analytics-driven visit summary triggered at page end | Calculates real meters scrolled, session duration, and companion blink count. |
+| **Minimax Connect-4 Engine** | In-browser game with Alpha-Beta search & pruning readouts | Center-first move ordering, 3 difficulty depths, and evaluation telemetry. |
+| **Speech Recruiter Translator** | Live speech-to-speech translation modal | Recruiter multilingual voice translation for global interviewers. |
+| **vCard & Dynamic QR Code** | Instant contact card export (.vcf) and QR generator | One-tap mobile contact saving directly from the browser. |
+| **Owner-Only Live CMS** | In-browser editing protected by Firebase Auth | Google Sign-In restricted to verified owner with real-time Cloud Firestore synchronization. |
 
 ---
 
 ## Technologies Used
 
-- **Core Framework**: React 19, TypeScript, Vite 8
-- **Styling & Design Tokens**: Tailwind CSS v4 (`@tailwindcss/vite`), Lucide React
-- **Animations**: Framer Motion (`framer-motion`) with spring physics and deceleration curves
-- **Audio Synthesis**: Native Web Audio API (`AudioContext`, custom oscillator chains, and biquad filters)
-- **Backend & Cloud**: Firebase SDK v12 (`firebase/app`, `firebase/auth`, `firebase/firestore`)
-- **Security & Quality**: ESLint, `@firebase/eslint-plugin-security-rules`, TypeScript compiler (`tsc --noEmit`)
+- **Frontend Core**: React 19, TypeScript, Vite 8
+- **Styling & Theme**: Tailwind CSS v4 (`@tailwindcss/vite`), Lucide React, dual deep dark (`#0B0D10`) and clean light mode
+- **Animation Primitives**: Framer Motion (`framer-motion`) with custom spring and deceleration curves
+- **Procedural Sound**: Native Web Audio API (`AudioContext`, custom oscillators, LFO flutter, and biquad filter chains)
+- **Cloud & Database**: Google Firebase Authentication, Cloud Firestore with audited security rules
+- **External APIs**: GitHub REST API (`api.github.com/users/anaakhaa`), GitHub Contributions API
 
 ---
 
@@ -75,8 +111,18 @@ A modern, high-craft executive portfolio web application built for **Anakha R.**
 
 ```text
 ├── public/
-│   ├── assets/aistudio/             # CV PDF, certificates, and media attachments
-│   └── screenshots/                 # UI showcase captures
+│   ├── assets/aistudio/             # CV PDF, certificates, and media assets
+│   └── screenshots/                 # UI captures, animated GIFs, and video demos
+│       ├── hero-blueprint-mascot-demo.gif
+│       ├── floating-guide-sleep-demo.gif
+│       ├── portfolio-hero-walkthrough.mp4
+│       ├── floating-guide-sleep-demo.mp4
+│       ├── 01-hero-overview.png
+│       ├── 02-projects-showcase.png
+│       ├── 03-github-activity.png
+│       ├── 04-certifications-badges.png
+│       ├── 05-minimax-ai-arena.png
+│       └── 06-comfort-settings-accessibility.png
 ├── src/
 │   ├── components/
 │   │   ├── About.tsx                # Interdisciplinary profile (AI + Electronics)
@@ -91,7 +137,7 @@ A modern, high-craft executive portfolio web application built for **Anakha R.**
 │   │   ├── Education.tsx            # MSc AI (3rd Rank), BSc Electronics (7th Rank)
 │   │   ├── EndorsementsSection.tsx  # Mentor & collaborator feedback cards
 │   │   ├── Experience.tsx           # Academic Resource Person & IoT workshops
-│   │   ├── FloatingGuideIsland.tsx  # Floating guide with 1-min sleep effect
+│   │   ├── FloatingGuideIsland.tsx  # Chico (floating guide) with 1-min sleep effect
 │   │   ├── Footer.tsx               # Footer with "The end" button & discreet owner login
 │   │   ├── GitHubActivity.tsx       # Live GitHub heatmap & telemetry
 │   │   ├── Hero.tsx                 # Blueprint headline with AI mascot & quote card
@@ -116,7 +162,7 @@ A modern, high-craft executive portfolio web application built for **Anakha R.**
 │   ├── utils/
 │   │   ├── connectFourAI.ts         # Alpha-Beta Minimax search engine
 │   │   ├── gameAudio.ts             # Procedural sound for Connect-4
-│   │   ├── studioAudio.ts           # Web Audio synthesizer (Sleep, Wake, Chimes, Pop)
+│   │   ├── studioAudio.ts           # Web Audio synthesizer (Snore, Wake, Chimes, Pop)
 │   │   └── vcard.ts                 # vCard (.vcf) file generator
 │   ├── firebase.ts                  # Firebase client configuration
 │   ├── App.tsx                      # Root state, theme, audio & modal coordinator
@@ -128,7 +174,7 @@ A modern, high-craft executive portfolio web application built for **Anakha R.**
 
 ---
 
-## Local Development
+## Local Development & Setup
 
 1. **Install dependencies**
    ```bash
@@ -139,7 +185,7 @@ A modern, high-craft executive portfolio web application built for **Anakha R.**
    ```bash
    npm run dev
    ```
-   The dev server starts on `http://localhost:3000`.
+   The application runs on `http://localhost:3000`.
 
 3. **Type-check and validate code**
    ```bash

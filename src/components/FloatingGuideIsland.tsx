@@ -44,7 +44,7 @@ const PORTFOLIO_SECTIONS: SectionDescriptor[] = [
   {
     id: 'home',
     shortLabel: 'Intro',
-    prompt: 'Ask me about Anakha’s AI projects, university ranks, or skills.',
+    prompt: 'Ask Chico about Anakha’s AI projects, university ranks, or skills.',
     tourTitle: '01 · Overview',
     tourSummary:
       'MSc AI postgraduate (University 3rd Rank) bridging Electronics foundations with applied ML & NLP.',
@@ -521,14 +521,14 @@ export const FloatingGuideIsland: React.FC<FloatingGuideIslandProps> = ({
               setExpanded(true);
               setMode('menu');
             }}
-            data-cursor-label="Guide"
-            aria-label={`Open portfolio guide · Currently viewing ${currentSection.shortLabel}`}
+            data-cursor-label="Chico"
+            aria-label={`Open Chico · Currently viewing ${currentSection.shortLabel}`}
             className="flex items-center gap-3 px-2.5 py-2 rounded-full bg-[#0E0E10] text-white border border-black/15 dark:border-white/15 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.45)] hover:shadow-[0_18px_40px_-10px_rgba(37,99,235,0.35)] transition-shadow"
           >
             {/* Expressive Cursor-Tracking Eyes Capsule with Smooth Sleep Slits */}
             <div
               ref={eyesRef}
-              title={isSleeping ? 'Sleeping · Move cursor or scroll to wake' : 'Active guide eyes'}
+              title={isSleeping ? 'Chico is sleeping · Move cursor or scroll to wake' : 'Chico · Active guide'}
               className="relative flex items-center gap-1 px-2 py-1.5 rounded-full bg-[#191A1F] border border-white/10 shrink-0"
             >
               {/* Animated Floating 'z' Sleep Indicators */}
@@ -668,7 +668,7 @@ export const FloatingGuideIsland: React.FC<FloatingGuideIslandProps> = ({
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.28, ease: SPRING_EASE }}
             role="region"
-            aria-label="Anakha's interactive portfolio guide"
+            aria-label="Chico · Anakha's interactive portfolio guide"
             className="w-[calc(100vw-2rem)] sm:w-[370px] rounded-[28px] bg-[#0E0E10] text-white border border-black/20 dark:border-white/15 p-4 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.65)]"
           >
             {/* Header Row */}
@@ -722,7 +722,7 @@ export const FloatingGuideIsland: React.FC<FloatingGuideIslandProps> = ({
 
                 <div className="min-w-0">
                   <div className="text-sm font-bold leading-tight text-white">
-                    Guide
+                    Chico
                   </div>
                   <div className="text-xs text-[#9CA3AF] truncate">
                     Anakha&apos;s guide · {currentSection.shortLabel}
@@ -738,7 +738,7 @@ export const FloatingGuideIsland: React.FC<FloatingGuideIslandProps> = ({
                     setExpanded(false);
                     setMode('menu');
                   }}
-                  aria-label="Collapse guide"
+                  aria-label="Collapse Chico"
                   title="Collapse"
                   className="relative w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors"
                 >
@@ -808,7 +808,7 @@ export const FloatingGuideIsland: React.FC<FloatingGuideIslandProps> = ({
                       className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2563EB] hover:bg-[#3B82F6] text-white text-xs font-bold transition-colors whitespace-nowrap"
                     >
                       <Sparkles className="w-3 h-3" />
-                      <span>Ask Guide</span>
+                      <span>Ask Chico</span>
                     </button>
 
                     <button
