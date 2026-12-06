@@ -1,3 +1,7 @@
+<p align="left">
+  <img src="public/app-icon.png" alt="Anakha R. App Icon" width="76" height="76" />
+</p>
+
 # Anakha R. — Artificial Intelligence & Intelligent Systems Portfolio
 
 An executive engineering portfolio built for **Anakha R.**, an Artificial Intelligence Postgraduate (MSc AI — University 3rd Rank Holder) and Electronics Graduate (BSc Electronics — University 7th Rank Holder). Designed with a Cobalt Blue (`#2563EB`) editorial-blueprint system that bridges hardware foundations with applied machine learning, transformer NLP architectures, IoT telemetry, and interactive web engineering.
@@ -123,7 +127,9 @@ A compact **Daily AI Pulse** briefing integrated inside the **AI Lab** section a
 
 ```text
 ├── public/
-│   ├── assets/aistudio/                   # Resume PDF, certificates, and media assets
+│   ├── app-icon.png                       # Anakha R. (AR) monogram app icon (256x256 PNG)
+│   ├── favicon.ico                        # Portfolio favicon / app icon
+│   ├── assets/aistudio/                   # Resume PDF (CV_Anakha_R__3__e209bef5.pdf)
 │   └── screenshots/                       # Synchronized UI screenshots, GIFs, and MP4 walkthroughs
 │       ├── 01-hero-overview.png
 │       ├── 02-projects-showcase.png
