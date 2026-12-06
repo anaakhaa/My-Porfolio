@@ -32,7 +32,7 @@ import {
   evaluatePlayerColumns,
 } from '../utils/connectFourAI';
 import { gameAudio } from '../utils/gameAudio';
-import { EXECUTIVE_EASE, modalPanelVariants } from './motionPrimitives';
+import { DECELERATE_EASE, modalPanelVariants } from './motionPrimitives';
 
 type GameState = 'TITLE_MENU' | 'PLAYING' | 'PAUSED' | 'GAME_OVER';
 type TurnOwner = 1 | 2; // 1 = Human, 2 = Minimax AI
@@ -300,9 +300,9 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
   const activeConfig = DIFFICULTY_CONFIGS[difficulty];
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#f5faf6] text-[#132a1c] flex flex-col overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-white dark:bg-[#0B0D10] text-[#111317] dark:text-[#F8F9FA] flex flex-col overflow-y-auto transition-colors duration-300">
       {/* Compact Game Shell Top Bar */}
-      <header className="border-b border-[#cfe3d5] bg-white px-4 sm:px-8 py-3 flex items-center justify-between gap-4 shrink-0">
+      <header className="border-b border-[#E5E7EB] dark:border-[#222730] bg-[#F8F9FA] dark:bg-[#12151A] px-4 sm:px-8 py-3 flex items-center justify-between gap-4 shrink-0">
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -310,12 +310,12 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
               clearAITimer();
               onClose();
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#f5faf6] hover:bg-[#d9efe0] border border-[#cfe3d5] text-xs font-semibold text-[#132a1c] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#0B0D10] hover:border-[#2563EB] dark:hover:border-[#3B82F6] border border-[#E5E7EB] dark:border-[#222730] text-xs font-semibold text-[#111317] dark:text-[#F8F9FA] transition-colors whitespace-nowrap shrink-0"
           >
-            <ArrowLeft className="w-3.5 h-3.5 text-[#245c3d]" />
+            <ArrowLeft className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#3B82F6]" />
             <span>Back to Portfolio</span>
           </button>
-          <span className="hidden sm:inline text-xs font-mono text-[#587a64]">
+          <span className="hidden sm:inline text-xs font-mono text-[#525866] dark:text-[#A1A8B3]">
             Minimax Alpha-Beta Arena · {activeConfig.label} (Depth {activeConfig.depth})
           </span>
         </div>
@@ -328,32 +328,32 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
                 onClick={() => setShowEvaluation((prev) => !prev)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                   showEvaluation
-                    ? 'bg-[#d9efe0] border-[#7ab893] text-[#132a1c]'
-                    : 'bg-white border-[#cfe3d5] text-[#587a64] hover:text-[#132a1c]'
+                    ? 'bg-[#EFF6FF] dark:bg-[#172554]/50 border-[#BFDBFE] dark:border-[#1E40AF] text-[#111317] dark:text-[#F8F9FA]'
+                    : 'bg-white dark:bg-[#0B0D10] border-[#E5E7EB] dark:border-[#222730] text-[#525866] dark:text-[#A1A8B3] hover:text-[#111317] dark:hover:text-[#F8F9FA]'
                 }`}
                 title="Toggle Move Evaluation Readout (E)"
               >
-                {showEvaluation ? <Eye className="w-3.5 h-3.5 text-[#245c3d]" /> : <EyeOff className="w-3.5 h-3.5" />}
+                {showEvaluation ? <Eye className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#3B82F6]" /> : <EyeOff className="w-3.5 h-3.5" />}
                 <span className="hidden md:inline">AI Eval</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => startMatch(firstPlayer)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-[#eef7f0] border border-[#cfe3d5] text-xs font-medium text-[#132a1c] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#0B0D10] hover:bg-[#F8F9FA] dark:hover:bg-[#12151A] border border-[#E5E7EB] dark:border-[#222730] text-xs font-medium text-[#111317] dark:text-[#F8F9FA] transition-colors whitespace-nowrap shrink-0"
                 title="Restart Match (R)"
               >
-                <RotateCcw className="w-3.5 h-3.5 text-[#245c3d]" />
+                <RotateCcw className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#3B82F6]" />
                 <span className="hidden md:inline">Restart</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setGameState((prev) => (prev === 'PAUSED' ? 'PLAYING' : 'PAUSED'))}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-[#eef7f0] border border-[#cfe3d5] text-xs font-medium text-[#132a1c] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#0B0D10] hover:bg-[#F8F9FA] dark:hover:bg-[#12151A] border border-[#E5E7EB] dark:border-[#222730] text-xs font-medium text-[#111317] dark:text-[#F8F9FA] transition-colors whitespace-nowrap shrink-0"
                 title="Pause Match (Esc)"
               >
-                <Pause className="w-3.5 h-3.5 text-[#245c3d]" />
+                <Pause className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#3B82F6]" />
                 <span className="hidden md:inline">Pause</span>
               </button>
             </>
@@ -362,11 +362,11 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
           <button
             type="button"
             onClick={() => setMuted((prev) => !prev)}
-            className="p-2 rounded-lg bg-white hover:bg-[#eef7f0] border border-[#cfe3d5] text-[#3a5a46] hover:text-[#132a1c] transition-colors"
+            className="p-2 rounded-lg bg-white dark:bg-[#0B0D10] hover:bg-[#F8F9FA] dark:hover:bg-[#12151A] border border-[#E5E7EB] dark:border-[#222730] text-[#525866] dark:text-[#A1A8B3] hover:text-[#111317] dark:hover:text-[#F8F9FA] transition-colors"
             aria-label={muted ? 'Unmute audio' : 'Mute audio'}
             title={muted ? 'Unmute (M)' : 'Mute (M)'}
           >
-            {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-[#245c3d]" />}
+            {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-[#2563EB] dark:text-[#3B82F6]" />}
           </button>
         </div>
       </header>
@@ -376,7 +376,7 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
         {gameState === 'TITLE_MENU' ? (
           /* TITLE SCREEN */
           <div className="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left Side: Bespoke SVG Lockup & Setup */}
+            {/* Left Side: Minimal Geometric Matrix & Setup */}
             <div className="lg:col-span-6 space-y-6">
               <div className="flex items-center gap-4">
                 <svg
@@ -384,33 +384,33 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
                   className="w-16 h-16 flex-shrink-0"
                   aria-hidden="true"
                 >
-                  <rect x="4" y="4" width="64" height="64" rx="16" fill="#d9efe0" stroke="#7ab893" strokeWidth="2" />
-                  <circle cx="22" cy="24" r="7" fill="#245c3d" />
-                  <circle cx="36" cy="36" r="7" fill="#d97706" />
-                  <circle cx="50" cy="48" r="7" fill="#245c3d" />
-                  <circle cx="36" cy="24" r="7" fill="#ffffff" stroke="#a8d5ba" strokeWidth="1.5" />
-                  <circle cx="22" cy="48" r="7" fill="#d97706" />
-                  <circle cx="50" cy="24" r="7" fill="#245c3d" />
-                  <line x1="22" y1="24" x2="50" y2="48" stroke="#245c3d" strokeWidth="1.5" strokeDasharray="3 2" />
+                  <rect x="4" y="4" width="64" height="64" rx="16" fill="#F8F9FA" stroke="#E5E7EB" strokeWidth="2" />
+                  <circle cx="22" cy="24" r="7" fill="#111317" />
+                  <circle cx="36" cy="36" r="7" fill="#2563EB" />
+                  <circle cx="50" cy="48" r="7" fill="#111317" />
+                  <circle cx="36" cy="24" r="7" fill="#ffffff" stroke="#E5E7EB" strokeWidth="1.5" />
+                  <circle cx="22" cy="48" r="7" fill="#2563EB" />
+                  <circle cx="50" cy="24" r="7" fill="#111317" />
+                  <line x1="22" y1="24" x2="50" y2="48" stroke="#2563EB" strokeWidth="1.5" strokeDasharray="3 2" />
                 </svg>
                 <div>
-                  <p className="text-xs font-mono uppercase tracking-wider text-[#245c3d] font-semibold">
+                  <p className="text-xs font-mono uppercase tracking-wider text-[#2563EB] dark:text-[#3B82F6] font-semibold">
                     Interactive AI Search Demo
                   </p>
-                  <h1 className="text-3xl sm:text-4xl font-extrabold text-[#132a1c] tracking-tight">
-                    Minimax Connect-4
+                  <h1 className="text-3xl sm:text-4xl font-extrabold text-[#111317] dark:text-[#F8F9FA] tracking-tight">
+                    Minimax <span className="font-editorial italic font-normal text-[#2563EB] dark:text-[#3B82F6]">Connect-4</span>
                   </h1>
                 </div>
               </div>
 
-              <p className="text-sm sm:text-base text-[#3a5a46] leading-relaxed max-w-xl">
+              <p className="text-sm sm:text-base text-[#525866] dark:text-[#A1A8B3] leading-relaxed max-w-xl">
                 Challenge an adversarial game-tree agent powered by Minimax with Alpha-Beta pruning and center-first move ordering. Inspect real-time column evaluations as you play.
               </p>
 
               {/* Difficulty Selector */}
               <div className="space-y-2">
-                <label className="text-xs font-mono font-semibold text-[#587a64] uppercase tracking-wider flex items-center gap-1.5">
-                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#245c3d]" />
+                <label className="text-xs font-mono font-semibold text-[#525866] dark:text-[#A1A8B3] uppercase tracking-wider flex items-center gap-1.5">
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#3B82F6]" />
                   <span>Select AI Search Depth</span>
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -425,19 +425,19 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
                           setDifficulty(key);
                           gameAudio.playClick();
                         }}
-                        className={`p-3.5 rounded-2xl border text-left transition-all ${
+                        className={`p-3.5 rounded-xl border text-left transition-all ${
                           selected
-                            ? 'bg-[#245c3d] border-[#245c3d] text-white shadow-sm'
-                            : 'bg-white border-[#cfe3d5] hover:border-[#7ab893] text-[#132a1c]'
+                            ? 'bg-[#2563EB] dark:bg-[#3B82F6] border-[#2563EB] dark:border-[#3B82F6] text-white shadow-sm'
+                            : 'bg-[#F8F9FA] dark:bg-[#12151A] border-[#E5E7EB] dark:border-[#222730] hover:border-[#2563EB] dark:hover:border-[#3B82F6] text-[#111317] dark:text-[#F8F9FA]'
                         }`}
                       >
                         <div className="flex items-center justify-between text-xs font-bold mb-1">
                           <span>{cfg.label}</span>
-                          <span className={`font-mono ${selected ? 'text-[#d9efe0]' : 'text-[#245c3d]'}`}>
+                          <span className={`font-mono ${selected ? 'text-[#DBEAFE]' : 'text-[#2563EB] dark:text-[#3B82F6]'}`}>
                             D{cfg.depth}
                           </span>
                         </div>
-                        <p className={`text-[11px] leading-snug ${selected ? 'text-[#eef7f0]' : 'text-[#587a64]'}`}>
+                        <p className={`text-[11px] leading-snug ${selected ? 'text-[#DBEAFE]' : 'text-[#525866] dark:text-[#A1A8B3]'}`}>
                           {cfg.description}
                         </p>
                       </button>
@@ -448,12 +448,12 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
 
               {/* Match Options Row */}
               <div className="flex flex-wrap items-center gap-3">
-                <div className="flex items-center gap-1 p-1 bg-white border border-[#cfe3d5] rounded-xl">
+                <div className="flex items-center gap-1 p-1 bg-[#F8F9FA] dark:bg-[#12151A] border border-[#E5E7EB] dark:border-[#222730] rounded-xl">
                   <button
                     type="button"
                     onClick={() => setFirstPlayer(1)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                      firstPlayer === 1 ? 'bg-[#245c3d] text-white font-semibold' : 'text-[#3a5a46] hover:text-[#132a1c]'
+                      firstPlayer === 1 ? 'bg-[#111317] dark:bg-[#F8F9FA] text-white dark:text-[#111317] font-semibold' : 'text-[#525866] dark:text-[#A1A8B3] hover:text-[#111317] dark:hover:text-[#F8F9FA]'
                     }`}
                   >
                     You Move First
@@ -462,7 +462,7 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
                     type="button"
                     onClick={() => setFirstPlayer(2)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                      firstPlayer === 2 ? 'bg-[#245c3d] text-white font-semibold' : 'text-[#3a5a46] hover:text-[#132a1c]'
+                      firstPlayer === 2 ? 'bg-[#111317] dark:bg-[#F8F9FA] text-white dark:text-[#111317] font-semibold' : 'text-[#525866] dark:text-[#A1A8B3] hover:text-[#111317] dark:hover:text-[#F8F9FA]'
                     }`}
                   >
                     AI Moves First
@@ -474,11 +474,11 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
                   onClick={() => setShowEvaluation((prev) => !prev)}
                   className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                     showEvaluation
-                      ? 'bg-[#d9efe0] border-[#7ab893] text-[#132a1c]'
-                      : 'bg-white border-[#cfe3d5] text-[#587a64]'
+                      ? 'bg-[#EFF6FF] dark:bg-[#172554]/50 border-[#BFDBFE] dark:border-[#1E40AF] text-[#111317] dark:text-[#F8F9FA]'
+                      : 'bg-[#F8F9FA] dark:bg-[#12151A] border-[#E5E7EB] dark:border-[#222730] text-[#525866] dark:text-[#A1A8B3]'
                   }`}
                 >
-                  {showEvaluation ? <Eye className="w-3.5 h-3.5 text-[#245c3d]" /> : <EyeOff className="w-3.5 h-3.5" />}
+                  {showEvaluation ? <Eye className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#3B82F6]" /> : <EyeOff className="w-3.5 h-3.5" />}
                   <span>Move Evaluation Readout: {showEvaluation ? 'On' : 'Off'}</span>
                 </button>
               </div>
@@ -489,13 +489,13 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
                   whileTap={{ scale: 0.98 }}
                   type="button"
                   onClick={() => startMatch(firstPlayer)}
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#245c3d] hover:bg-[#1c4a31] text-white font-bold text-sm shadow-md transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] dark:bg-[#3B82F6] dark:hover:bg-[#2563EB] text-white font-bold text-sm shadow-md transition-colors whitespace-nowrap"
                 >
                   <Play className="w-4 h-4 fill-current" />
                   <span>Start Match</span>
                 </motion.button>
 
-                <p className="text-xs font-mono text-[#587a64]">
+                <p className="text-xs font-mono text-[#525866] dark:text-[#A1A8B3]">
                   1–7 or Click Column to Drop · R Restart · E Toggle AI Eval · Esc Pause · M Mute
                 </p>
               </div>
@@ -503,36 +503,36 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
 
             {/* Right Side: Live Architectural Board Preview */}
             <div className="lg:col-span-6 flex justify-center">
-              <div className="bg-white border border-[#cfe3d5] rounded-3xl p-5 sm:p-6 shadow-lg w-full max-w-md">
-                <div className="flex items-center justify-between text-xs font-mono text-[#587a64] mb-4">
+              <div className="bg-[#F8F9FA] dark:bg-[#12151A] border border-[#E5E7EB] dark:border-[#222730] rounded-2xl p-5 sm:p-6 shadow-sm w-full max-w-md">
+                <div className="flex items-center justify-between text-xs font-mono text-[#525866] dark:text-[#A1A8B3] mb-4">
                   <span>6 × 7 Tactical Matrix</span>
                   <span>Alpha-Beta Pruning</span>
                 </div>
-                <div className="bg-[#d9efe0] border border-[#a8d5ba] rounded-2xl p-3 sm:p-4 grid grid-cols-7 gap-2">
+                <div className="bg-white dark:bg-[#0B0D10] border border-[#E5E7EB] dark:border-[#222730] rounded-2xl p-3 sm:p-4 grid grid-cols-7 gap-2">
                   {PREVIEW_BOARD.map((row, rIdx) =>
                     row.map((cell, cIdx) => (
                       <div
                         key={`${rIdx}-${cIdx}`}
-                        className="aspect-square rounded-full bg-white border border-[#cfe3d5] flex items-center justify-center p-1"
+                        className="aspect-square rounded-full bg-[#F8F9FA] dark:bg-[#12151A] border border-[#E5E7EB] dark:border-[#222730] flex items-center justify-center p-1"
                       >
                         {cell === 1 && (
-                          <div className="w-full h-full rounded-full bg-[#245c3d] border-2 border-[#163d28] shadow-inner" />
+                          <div className="w-full h-full rounded-full bg-[#111317] dark:bg-[#F8F9FA] border-2 border-[#374151] dark:border-[#A1A8B3] shadow-inner" />
                         )}
                         {cell === 2 && (
-                          <div className="w-full h-full rounded-full bg-[#d97706] border-2 border-[#b45309] shadow-inner" />
+                          <div className="w-full h-full rounded-full bg-[#2563EB] dark:bg-[#3B82F6] border-2 border-[#1D4ED8] dark:border-[#60A5FA] shadow-inner" />
                         )}
                       </div>
                     ))
                   )}
                 </div>
-                <div className="mt-4 flex items-center justify-between text-xs text-[#3a5a46]">
+                <div className="mt-4 flex items-center justify-between text-xs text-[#525866] dark:text-[#A1A8B3]">
                   <span className="inline-flex items-center gap-2 font-medium">
-                    <span className="w-3 h-3 rounded-full bg-[#245c3d] inline-block" />
-                    You (Emerald)
+                    <span className="w-3 h-3 rounded-full bg-[#111317] dark:bg-[#F8F9FA] inline-block" />
+                    You (Ink)
                   </span>
                   <span className="inline-flex items-center gap-2 font-medium">
-                    <span className="w-3 h-3 rounded-full bg-[#d97706] inline-block" />
-                    Minimax AI (Amber)
+                    <span className="w-3 h-3 rounded-full bg-[#2563EB] dark:bg-[#3B82F6] inline-block" />
+                    Minimax AI (Blue)
                   </span>
                 </div>
               </div>
@@ -542,26 +542,26 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
           /* ACTIVE PLAYFIELD */
           <div className="w-full max-w-4xl flex flex-col items-center">
             {/* Compact Perimeter HUD (Above Board, Never Obstructs Playfield) */}
-            <div className="w-full bg-white border border-[#cfe3d5] rounded-2xl px-4 py-3 mb-4 flex flex-wrap items-center justify-between gap-4">
+            <div className="w-full bg-[#F8F9FA] dark:bg-[#12151A] border border-[#E5E7EB] dark:border-[#222730] rounded-2xl px-4 py-3 mb-4 flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-4 text-xs font-mono tabular-nums">
-                <span className="inline-flex items-center gap-2 font-bold text-[#132a1c]">
-                  <span className="w-3 h-3 rounded-full bg-[#245c3d] inline-block" />
-                  <User className="w-3.5 h-3.5 text-[#245c3d]" />
+                <span className="inline-flex items-center gap-2 font-bold text-[#111317] dark:text-[#F8F9FA]">
+                  <span className="w-3 h-3 rounded-full bg-[#111317] dark:bg-[#F8F9FA] inline-block" />
+                  <User className="w-3.5 h-3.5 text-[#111317] dark:text-[#F8F9FA]" />
                   You: {scores.player}
                 </span>
-                <span className="text-[#cfe3d5]">|</span>
-                <span className="text-[#587a64]">Draws: {scores.draws}</span>
-                <span className="text-[#cfe3d5]">|</span>
-                <span className="inline-flex items-center gap-2 font-bold text-[#132a1c]">
-                  <span className="w-3 h-3 rounded-full bg-[#d97706] inline-block" />
-                  <Cpu className="w-3.5 h-3.5 text-[#d97706]" />
+                <span className="text-[#E5E7EB] dark:text-[#222730]">|</span>
+                <span className="text-[#525866] dark:text-[#A1A8B3]">Draws: {scores.draws}</span>
+                <span className="text-[#E5E7EB] dark:text-[#222730]">|</span>
+                <span className="inline-flex items-center gap-2 font-bold text-[#111317] dark:text-[#F8F9FA]">
+                  <span className="w-3 h-3 rounded-full bg-[#2563EB] dark:bg-[#3B82F6] inline-block" />
+                  <Cpu className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#3B82F6]" />
                   AI: {scores.ai}
                 </span>
               </div>
 
               <div className="flex items-center gap-3 text-xs font-semibold">
-                <span className="font-mono tabular-nums text-[#587a64]">Move #{moveCount}</span>
-                <span className="px-3 py-1 rounded-lg bg-[#f5faf6] border border-[#cfe3d5] text-[#132a1c]">
+                <span className="font-mono tabular-nums text-[#525866] dark:text-[#A1A8B3]">Move #{moveCount}</span>
+                <span className="px-3 py-1 rounded-lg bg-white dark:bg-[#0B0D10] border border-[#E5E7EB] dark:border-[#222730] text-[#111317] dark:text-[#F8F9FA]">
                   {gameState === 'GAME_OVER'
                     ? winner === 1
                       ? 'Victory: You Connected 4'
@@ -587,8 +587,8 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
                         key={col}
                         className={`py-1 rounded-lg text-[11px] font-mono tabular-nums border transition-colors ${
                           isBest
-                            ? 'bg-[#245c3d] text-white border-[#245c3d] font-bold'
-                            : 'bg-white text-[#587a64] border-[#cfe3d5]'
+                            ? 'bg-[#16A34A] dark:bg-[#22C55E] text-white dark:text-[#0B0D10] border-[#16A34A] dark:border-[#22C55E] font-bold'
+                            : 'bg-white dark:bg-[#12151A] text-[#525866] dark:text-[#A1A8B3] border-[#E5E7EB] dark:border-[#222730]'
                         }`}
                         title={`Column ${col + 1} Minimax heuristic score`}
                       >
@@ -612,7 +612,7 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
                         <motion.div
                           layoutId="dropPreviewDisc"
                           transition={{ type: 'spring', stiffness: 500, damping: 32 }}
-                          className="w-6 h-6 rounded-full bg-[#245c3d]/85 border-2 border-[#163d28]"
+                          className="w-6 h-6 rounded-full bg-[#111317]/85 dark:bg-[#F8F9FA]/90 border-2 border-[#374151] dark:border-[#A1A8B3]"
                         />
                       )}
                     </div>
@@ -622,7 +622,7 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
             </div>
 
             {/* 6x7 Interactive Connect-4 Playfield */}
-            <div className="w-full max-w-[540px] bg-[#d9efe0] border-2 border-[#7ab893] rounded-3xl p-3 sm:p-4 shadow-lg">
+            <div className="w-full max-w-[540px] bg-[#F8F9FA] dark:bg-[#12151A] border-2 border-[#E5E7EB] dark:border-[#222730] rounded-2xl p-3 sm:p-4 shadow-sm">
               <div className="grid grid-cols-7 gap-2">
                 {Array.from({ length: COLS }, (_, col) => {
                   const colValid = getNextOpenRow(board, col) !== -1 && gameState === 'PLAYING' && turn === 1 && !isAIThinking;
@@ -635,8 +635,8 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
                       onFocus={() => setHoveredCol(col)}
                       onClick={() => handlePlayerDrop(col)}
                       aria-label={`Drop disc in column ${col + 1}`}
-                      className={`flex flex-col gap-2 p-0.5 rounded-2xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#245c3d] ${
-                        colValid ? 'cursor-pointer hover:bg-[#c5e5cf]/70' : 'cursor-default'
+                      className={`flex flex-col gap-2 p-0.5 rounded-2xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:focus-visible:ring-[#3B82F6] ${
+                        colValid ? 'cursor-pointer hover:bg-[#E5E7EB]/60 dark:hover:bg-[#1C212B]' : 'cursor-default'
                       }`}
                     >
                       {Array.from({ length: ROWS }, (_, row) => {
@@ -647,26 +647,26 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
                         return (
                           <div
                             key={`${row}-${col}`}
-                            className={`w-full aspect-square min-h-[40px] rounded-full bg-white border flex items-center justify-center p-1 transition-all ${
+                            className={`w-full aspect-square min-h-[40px] rounded-full bg-white dark:bg-[#0B0D10] border flex items-center justify-center p-1 transition-all ${
                               isWinningCell
-                                ? 'border-[#245c3d] ring-2 ring-[#245c3d] ring-offset-1'
-                                : 'border-[#cfe3d5]'
+                                ? 'border-[#CA8A04] dark:border-[#FACC15] ring-2 ring-[#EAB308] dark:ring-[#FACC15] ring-offset-1 dark:ring-offset-[#12151A]'
+                                : 'border-[#E5E7EB] dark:border-[#222730]'
                             }`}
                           >
                             {cell !== 0 && (
                               <motion.div
                                 initial={isLastMove ? { y: -140, opacity: 0.7 } : false}
                                 animate={{ y: 0, opacity: 1 }}
-                                transition={{ duration: 0.19, ease: EXECUTIVE_EASE }}
+                                transition={{ duration: 0.19, ease: DECELERATE_EASE }}
                                 className={`w-full h-full rounded-full relative flex items-center justify-center ${
                                   cell === 1
-                                    ? 'bg-[#245c3d] border-2 border-[#163d28]'
-                                    : 'bg-[#d97706] border-2 border-[#b45309]'
+                                    ? 'bg-[#111317] dark:bg-[#F8F9FA] border-2 border-[#374151] dark:border-[#A1A8B3]'
+                                    : 'bg-[#2563EB] dark:bg-[#3B82F6] border-2 border-[#1D4ED8] dark:border-[#60A5FA]'
                                 }`}
                               >
                                 <span
                                   className={`w-1/2 h-1/2 rounded-full border ${
-                                    cell === 1 ? 'border-[#a8d5ba]/45' : 'border-amber-200/50'
+                                    cell === 1 ? 'border-[#F8F9FA]/25 dark:border-[#0B0D10]/25' : 'border-[#DBEAFE]/50'
                                   }`}
                                 />
                               </motion.div>
@@ -681,7 +681,7 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
             </div>
 
             {/* AI Telemetry & Control Hint Footer */}
-            <div className="w-full max-w-[540px] mt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-[#587a64]">
+            <div className="w-full max-w-[540px] mt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-[#525866] dark:text-[#A1A8B3]">
               <span className="tabular-nums">
                 {lastAIStats
                   ? `Last AI search: ${lastAIStats.nodesEvaluated.toLocaleString()} nodes · ${lastAIStats.branchesPruned.toLocaleString()} pruned · ${lastAIStats.searchTimeMs} ms`
@@ -699,23 +699,23 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-20 bg-[#132a1c]/45 flex items-center justify-center p-4"
+              className="fixed inset-0 z-20 bg-[#111317]/50 dark:bg-black/70 flex items-center justify-center p-4"
             >
               <motion.div
                 variants={modalPanelVariants}
                 initial="hidden"
                 animate="visible"
                 exit="exit"
-                className="bg-white border border-[#cfe3d5] rounded-3xl max-w-md w-full p-7 shadow-2xl text-center space-y-5"
+                className="bg-white dark:bg-[#12151A] border border-[#E5E7EB] dark:border-[#222730] rounded-2xl max-w-md w-full p-7 shadow-2xl text-center space-y-5"
               >
                 {gameState === 'PAUSED' ? (
                   <>
-                    <div className="w-12 h-12 rounded-2xl bg-[#d9efe0] border border-[#a8d5ba] text-[#245c3d] flex items-center justify-center mx-auto">
+                    <div className="w-12 h-12 rounded-2xl bg-[#EFF6FF] dark:bg-[#172554]/50 border border-[#BFDBFE] dark:border-[#1E40AF] text-[#2563EB] dark:text-[#3B82F6] flex items-center justify-center mx-auto">
                       <Pause className="w-6 h-6" />
                     </div>
                     <div>
-                      <h2 className="text-2xl font-extrabold text-[#132a1c]">Match Paused</h2>
-                      <p className="text-xs text-[#587a64] mt-1 font-mono">
+                      <h2 className="text-2xl font-extrabold text-[#111317] dark:text-[#F8F9FA]">Match Paused</h2>
+                      <p className="text-xs text-[#525866] dark:text-[#A1A8B3] mt-1 font-mono">
                         {activeConfig.label} Mode · Move #{moveCount}
                       </p>
                     </div>
@@ -723,21 +723,21 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
                       <button
                         type="button"
                         onClick={() => setGameState('PLAYING')}
-                        className="w-full py-3 rounded-xl bg-[#245c3d] hover:bg-[#1c4a31] text-white font-bold text-sm transition-colors"
+                        className="w-full py-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] dark:bg-[#3B82F6] dark:hover:bg-[#2563EB] text-white font-bold text-sm transition-colors"
                       >
                         Resume Match
                       </button>
                       <button
                         type="button"
                         onClick={() => startMatch(firstPlayer)}
-                        className="w-full py-2.5 rounded-xl bg-[#f5faf6] hover:bg-[#eef7f0] border border-[#cfe3d5] text-[#132a1c] font-semibold text-sm transition-colors"
+                        className="w-full py-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#0B0D10] hover:bg-[#E5E7EB]/60 dark:hover:bg-[#1C212B] border border-[#E5E7EB] dark:border-[#222730] text-[#111317] dark:text-[#F8F9FA] font-semibold text-sm transition-colors"
                       >
                         Restart Match
                       </button>
                       <button
                         type="button"
                         onClick={() => setGameState('TITLE_MENU')}
-                        className="w-full py-2.5 rounded-xl bg-white hover:bg-[#f5faf6] border border-[#cfe3d5] text-[#3a5a46] font-medium text-sm transition-colors"
+                        className="w-full py-2.5 rounded-xl bg-white dark:bg-[#12151A] hover:bg-[#F8F9FA] dark:hover:bg-[#0B0D10] border border-[#E5E7EB] dark:border-[#222730] text-[#525866] dark:text-[#A1A8B3] font-medium text-sm transition-colors"
                       >
                         Change Difficulty
                       </button>
@@ -748,19 +748,19 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
                     <div
                       className={`w-14 h-14 rounded-2xl border flex items-center justify-center mx-auto ${
                         winner === 1
-                          ? 'bg-[#d9efe0] border-[#a8d5ba] text-[#245c3d]'
+                          ? 'bg-[#DCFCE7] dark:bg-[#14532D]/40 border-[#86EFAC] dark:border-[#166534] text-[#16A34A] dark:text-[#22C55E]'
                           : winner === 2
-                            ? 'bg-amber-50 border-amber-200 text-amber-700'
-                            : 'bg-[#f5faf6] border-[#cfe3d5] text-[#3a5a46]'
+                            ? 'bg-[#EFF6FF] dark:bg-[#172554]/50 border-[#BFDBFE] dark:border-[#1E40AF] text-[#2563EB] dark:text-[#3B82F6]'
+                            : 'bg-[#F8F9FA] dark:bg-[#0B0D10] border-[#E5E7EB] dark:border-[#222730] text-[#525866] dark:text-[#A1A8B3]'
                       }`}
                     >
                       {winner === 1 ? <Trophy className="w-7 h-7" /> : winner === 2 ? <Cpu className="w-7 h-7" /> : <Sparkles className="w-7 h-7" />}
                     </div>
                     <div>
-                      <h2 className="text-2xl font-extrabold text-[#132a1c]">
+                      <h2 className="text-2xl font-extrabold text-[#111317] dark:text-[#F8F9FA]">
                         {winner === 1 ? 'Victory!' : winner === 2 ? 'Minimax AI Wins' : 'Draw Game'}
                       </h2>
-                      <p className="text-sm text-[#3a5a46] mt-1">
+                      <p className="text-sm text-[#525866] dark:text-[#A1A8B3] mt-1">
                         {winner === 1
                           ? `You outsmarted the Depth-${activeConfig.depth} Alpha-Beta engine in ${moveCount} moves.`
                           : winner === 2
@@ -769,18 +769,18 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
                       </p>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2 bg-[#f5faf6] border border-[#cfe3d5] rounded-2xl p-3 text-xs font-mono tabular-nums">
+                    <div className="grid grid-cols-3 gap-2 bg-[#F8F9FA] dark:bg-[#0B0D10] border border-[#E5E7EB] dark:border-[#222730] rounded-xl p-3 text-xs font-mono tabular-nums">
                       <div>
-                        <div className="text-[#587a64]">You</div>
-                        <div className="text-base font-bold text-[#132a1c]">{scores.player}</div>
+                        <div className="text-[#525866] dark:text-[#A1A8B3]">You</div>
+                        <div className="text-base font-bold text-[#111317] dark:text-[#F8F9FA]">{scores.player}</div>
                       </div>
                       <div>
-                        <div className="text-[#587a64]">Draws</div>
-                        <div className="text-base font-bold text-[#132a1c]">{scores.draws}</div>
+                        <div className="text-[#525866] dark:text-[#A1A8B3]">Draws</div>
+                        <div className="text-base font-bold text-[#111317] dark:text-[#F8F9FA]">{scores.draws}</div>
                       </div>
                       <div>
-                        <div className="text-[#587a64]">AI</div>
-                        <div className="text-base font-bold text-[#132a1c]">{scores.ai}</div>
+                        <div className="text-[#525866] dark:text-[#A1A8B3]">AI</div>
+                        <div className="text-base font-bold text-[#2563EB] dark:text-[#3B82F6]">{scores.ai}</div>
                       </div>
                     </div>
 
@@ -788,14 +788,14 @@ export const ConnectFourGameModal: React.FC<ConnectFourGameModalProps> = ({ isOp
                       <button
                         type="button"
                         onClick={() => startMatch(firstPlayer)}
-                        className="flex-1 py-3 rounded-xl bg-[#245c3d] hover:bg-[#1c4a31] text-white font-bold text-sm transition-colors whitespace-nowrap"
+                        className="flex-1 py-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] dark:bg-[#3B82F6] dark:hover:bg-[#2563EB] text-white font-bold text-sm transition-colors whitespace-nowrap"
                       >
                         Play Again
                       </button>
                       <button
                         type="button"
                         onClick={() => setGameState('TITLE_MENU')}
-                        className="flex-1 py-3 rounded-xl bg-[#f5faf6] hover:bg-[#eef7f0] border border-[#cfe3d5] text-[#132a1c] font-semibold text-sm transition-colors whitespace-nowrap"
+                        className="flex-1 py-3 rounded-xl bg-[#F8F9FA] dark:bg-[#0B0D10] hover:bg-[#E5E7EB]/60 dark:hover:bg-[#1C212B] border border-[#E5E7EB] dark:border-[#222730] text-[#111317] dark:text-[#F8F9FA] font-semibold text-sm transition-colors whitespace-nowrap"
                       >
                         Title Menu
                       </button>

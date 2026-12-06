@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { motion, MotionConfig } from 'framer-motion';
+import { MotionConfig } from 'framer-motion';
 import { onAuthStateChanged, signOut, User } from 'firebase/auth';
 import { doc, onSnapshot } from 'firebase/firestore';
-import { Edit3, LogOut, ShieldCheck } from 'lucide-react';
+import { Edit3, LogOut, ShieldCheck, Inbox } from 'lucide-react';
 import { Navbar } from './components/Navbar';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
+import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { Hero } from './components/Hero';
 import { MarqueeBanner } from './components/MarqueeBanner';
 import { About } from './components/About';
@@ -15,31 +17,29 @@ import { AILabSection } from './components/AILabSection';
 import { Certifications } from './components/Certifications';
 import { Experience } from './components/Experience';
 import { Achievements } from './components/Achievements';
+import { EndorsementsSection } from './components/EndorsementsSection';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ResumeModal } from './components/ResumeModal';
 import { EditProfileModal } from './components/EditProfileModal';
 import { OwnerAuthModal } from './components/OwnerAuthModal';
 import { ConnectFourGameModal } from './components/ConnectFourGameModal';
-import { DEFAULT_PERSONAL_INFO, PersonalInfo } from './data/portfolioData';
+import { LiveTranslatorModal } from './components/LiveTranslatorModal';
+import { OwnerInboxModal } from './components/OwnerInboxModal';
+import { ProjectModal } from './components/ProjectModal';
+import { FloatingGuideIsland } from './components/FloatingGuideIsland';
+import { TheEndModal } from './components/TheEndModal';
+import { TactileCursor } from './components/TactileCursor';
+import { DEFAULT_PERSONAL_INFO, PersonalInfo, Project } from './data/portfolioData';
 import {
   auth,
   db,
-  OWNER_EMAIL,
   OperationType,
   isVerifiedOwnerUser,
   handleFirestoreError,
 } from './firebase';
-import { EXECUTIVE_EASE } from './components/motionPrimitives';
-
-const fadeUpVariant = {
-  hidden: { opacity: 0, y: 32 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, ease: EXECUTIVE_EASE },
-  },
-};
+import { useTheme } from './hooks/useTheme';
+import { studioAudio } from './utils/studioAudio';
 
 export default function App() {
   const [personalInfo, setPersonalInfo] = useState<PersonalInfo>(DEFAULT_PERSONAL_INFO);
@@ -50,24 +50,93 @@ export default function App() {
   const [resumeModalOpen, setResumeModalOpen] = useState(false);
   const [ownerAuthModalOpen, setOwnerAuthModalOpen] = useState(false);
   const [editProfileModalOpen, setEditProfileModalOpen] = useState(false);
+  const [ownerInboxModalOpen, setOwnerInboxModalOpen] = useState(false);
   const [gameModalOpen, setGameModalOpen] = useState(false);
+  const [translatorModalOpen, setTranslatorModalOpen] = useState(false);
+  const [theEndModalOpen, setTheEndModalOpen] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
+  const { isDark, toggleTheme } = useTheme();
   const isOwner = isVerifiedOwnerUser(currentUser);
 
-  // Track Firebase Google Auth state and enforce strict owner-only access
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      if (user && !isVerifiedOwnerUser(user)) {
-        const email = user.email || 'this account';
-        setAuthError(
-          `Access denied for ${email}. Only the verified owner (${OWNER_EMAIL}) can edit this site.`
-        );
-        setCurrentUser(null);
-        setAuthReady(true);
-        await signOut(auth);
-        return;
-      }
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    return window.localStorage.getItem('portfolio_sound') !== 'false';
+  });
 
+  const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return window.localStorage.getItem('portfolio_reduced_motion') === 'true';
+  });
+
+  const [mascotEnabled, setMascotEnabled] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    return window.localStorage.getItem('portfolio_mascot') !== 'false';
+  });
+
+  const [cursorEnabled, setCursorEnabled] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    return window.localStorage.getItem('portfolio_cursor') !== 'false';
+  });
+
+  useEffect(() => {
+    studioAudio.setEnabled(soundEnabled);
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem('portfolio_sound', String(soundEnabled));
+    }
+  }, [soundEnabled]);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem('portfolio_reduced_motion', String(reducedMotion));
+    }
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem('portfolio_mascot', String(mascotEnabled));
+    }
+  }, [mascotEnabled]);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem('portfolio_cursor', String(cursorEnabled));
+    }
+  }, [cursorEnabled]);
+
+  const toggleSound = () => {
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      studioAudio.setEnabled(next);
+      if (next) studioAudio.playPop();
+      return next;
+    });
+  };
+
+  const toggleReducedMotion = () => {
+    setReducedMotion((prev) => !prev);
+  };
+
+  const toggleMascot = () => {
+    setMascotEnabled((prev) => {
+      const next = !prev;
+      if (next) studioAudio.playPing();
+      else studioAudio.playTick();
+      return next;
+    });
+  };
+
+  const toggleCursor = () => {
+    setCursorEnabled((prev) => {
+      const next = !prev;
+      studioAudio.playTick();
+      return next;
+    });
+  };
+
+  // Track Firebase Google Auth state (visitors can sign in for endorsements/phrasebook; owner unlocks studio tools)
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
       setCurrentUser(user);
       setAuthReady(true);
     });
@@ -94,9 +163,18 @@ export default function App() {
       (snapshot) => {
         if (snapshot.exists()) {
           const data = snapshot.data();
+          const legacyTitles = new Set([
+            'Artificial Intelligence Postgraduate & Machine Learning Specialist',
+            'Artificial Intelligence Postgraduate & Intelligent Systems Developer',
+          ]);
+          const resolvedTitle =
+            typeof data.title === 'string' && !legacyTitles.has(data.title.trim())
+              ? data.title
+              : DEFAULT_PERSONAL_INFO.title;
+
           setPersonalInfo({
             name: typeof data.name === 'string' ? data.name : DEFAULT_PERSONAL_INFO.name,
-            title: typeof data.title === 'string' ? data.title : DEFAULT_PERSONAL_INFO.title,
+            title: resolvedTitle,
             tagline: typeof data.tagline === 'string' ? data.tagline : DEFAULT_PERSONAL_INFO.tagline,
             summary: typeof data.summary === 'string' ? data.summary : DEFAULT_PERSONAL_INFO.summary,
             email: typeof data.email === 'string' ? data.email : DEFAULT_PERSONAL_INFO.email,
@@ -129,117 +207,74 @@ export default function App() {
   }, [authReady]);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-white text-[#132a1c] selection:bg-[#a8d5ba] selection:text-[#132a1c]">
+    <MotionConfig reducedMotion={reducedMotion ? 'always' : 'user'}>
+      <div className="min-h-screen bg-white dark:bg-[#0B0D10] text-[#111317] dark:text-[#F8F9FA] selection:bg-[#DBEAFE] selection:text-[#111317] dark:selection:bg-[#2563EB] dark:selection:text-white transition-colors duration-300">
+        {/* Desktop Tactile Cursor Ring */}
+        <TactileCursor disabled={reducedMotion || !cursorEnabled} />
+
+        {/* Top-of-Viewport Section Scroll Progress Indicator */}
+        <ScrollProgressBar />
+
         {/* Navigation Bar */}
         <Navbar
           onOpenResume={() => setResumeModalOpen(true)}
           personalInfo={personalInfo}
-          isOwner={isOwner}
-          onOpenEditProfile={() => setEditProfileModalOpen(true)}
+          isDark={isDark}
+          onToggleTheme={toggleTheme}
+          soundEnabled={soundEnabled}
+          onToggleSound={toggleSound}
+          reducedMotion={reducedMotion}
+          onToggleReducedMotion={toggleReducedMotion}
+          mascotEnabled={mascotEnabled}
+          onToggleMascot={toggleMascot}
+          cursorEnabled={cursorEnabled}
+          onToggleCursor={toggleCursor}
         />
 
-        {/* Main Content Sections with Framer Motion scroll-triggered choreography */}
+        {/* Main Content Sections with native scroll-triggered choreography */}
         <main>
           <Hero
             onOpenResume={() => setResumeModalOpen(true)}
             personalInfo={personalInfo}
+            soundEnabled={soundEnabled}
+            onToggleSound={toggleSound}
+            reducedMotion={reducedMotion}
+            onToggleReducedMotion={toggleReducedMotion}
+            mascotEnabled={mascotEnabled}
+            onToggleMascot={toggleMascot}
+            cursorEnabled={cursorEnabled}
+            onToggleCursor={toggleCursor}
           />
 
           <MarqueeBanner />
 
-          <motion.div
-            variants={fadeUpVariant}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.08 }}
-          >
-            <About />
-          </motion.div>
+          <About />
 
-          <motion.div
-            variants={fadeUpVariant}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.08 }}
-          >
-            <Education />
-          </motion.div>
+          <Education />
 
-          <motion.div
-            variants={fadeUpVariant}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.08 }}
-          >
-            <Skills />
-          </motion.div>
+          <Skills />
 
-          <motion.div
-            variants={fadeUpVariant}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.08 }}
-          >
-            <Projects />
-          </motion.div>
+          <Projects onSelectProject={setSelectedProject} />
 
-          <motion.div
-            variants={fadeUpVariant}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.08 }}
-          >
-            <GitHubActivity personalInfo={personalInfo} />
-          </motion.div>
+          <GitHubActivity personalInfo={personalInfo} />
 
-          <motion.div
-            variants={fadeUpVariant}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.08 }}
-          >
-            <AILabSection onLaunchGame={() => setGameModalOpen(true)} />
-          </motion.div>
+          <AILabSection
+            onLaunchGame={() => setGameModalOpen(true)}
+            onLaunchTranslator={() => setTranslatorModalOpen(true)}
+          />
 
-          <motion.div
-            variants={fadeUpVariant}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.06 }}
-          >
-            <Certifications />
-          </motion.div>
+          <Certifications />
 
-          <motion.div
-            variants={fadeUpVariant}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.08 }}
-          >
-            <Experience />
-          </motion.div>
+          <Experience />
 
-          <motion.div
-            variants={fadeUpVariant}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.08 }}
-          >
-            <Achievements />
-          </motion.div>
+          <Achievements />
 
-          <motion.div
-            variants={fadeUpVariant}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.08 }}
-          >
-            <Contact
-              onOpenResume={() => setResumeModalOpen(true)}
-              personalInfo={personalInfo}
-            />
-          </motion.div>
+          <EndorsementsSection user={currentUser} />
+
+          <Contact
+            onOpenResume={() => setResumeModalOpen(true)}
+            personalInfo={personalInfo}
+          />
         </main>
 
         {/* Footer */}
@@ -247,25 +282,52 @@ export default function App() {
           personalInfo={personalInfo}
           isOwner={isOwner}
           onOpenOwnerAuth={() => setOwnerAuthModalOpen(true)}
+          onOpenWrapUp={() => setTheEndModalOpen(true)}
+          soundEnabled={soundEnabled}
+          onToggleSound={toggleSound}
+          mascotEnabled={mascotEnabled}
+          onToggleMascot={toggleMascot}
+          cursorEnabled={cursorEnabled}
+          onToggleCursor={toggleCursor}
         />
+
+        {/* Floating Dynamic-Island Portfolio Guide */}
+        <FloatingGuideIsland
+          personalInfo={personalInfo}
+          soundEnabled={soundEnabled}
+          mascotEnabled={mascotEnabled}
+          reducedMotion={reducedMotion}
+          onOpenResume={() => setResumeModalOpen(true)}
+          onSelectProject={(project) => setSelectedProject(project)}
+        />
+
+        {/* Floating Scroll-to-Top Button (appears after scrolling past Hero) */}
+        <ScrollToTopButton elevateAboveOwnerBar={isOwner} />
 
         {/* Floating Owner Studio Bar (visible strictly to authenticated owner) */}
         {isOwner && (
-          <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-white/95 backdrop-blur-md border border-[#a8d5ba] rounded-2xl p-2 shadow-xl">
-            <div className="hidden sm:flex items-center gap-1.5 px-2.5 text-xs font-semibold text-[#245c3d]">
+          <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-white/95 dark:bg-[#12151A]/95 backdrop-blur-md border border-[#E5E7EB] dark:border-[#222730] rounded-2xl p-2 shadow-xl">
+            <div className="hidden sm:flex items-center gap-1.5 px-2.5 text-xs font-semibold text-[#16A34A] dark:text-[#22C55E]">
               <ShieldCheck className="w-4 h-4" />
               <span>Owner Mode</span>
             </div>
             <button
+              onClick={() => setOwnerInboxModalOpen(true)}
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#F8F9FA] dark:bg-[#0B0D10] border border-[#E5E7EB] dark:border-[#222730] text-[#111317] dark:text-[#F8F9FA] hover:border-[#2563EB] dark:hover:border-[#3B82F6] text-xs font-bold transition-colors"
+            >
+              <Inbox className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#3B82F6]" />
+              <span>Inbox</span>
+            </button>
+            <button
               onClick={() => setEditProfileModalOpen(true)}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#245c3d] hover:bg-[#1c4a31] text-white text-xs font-bold shadow-sm transition-colors"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] dark:bg-[#3B82F6] dark:hover:bg-[#2563EB] text-white text-xs font-bold shadow-sm transition-colors"
             >
               <Edit3 className="w-3.5 h-3.5" />
               <span>Edit Live Portfolio</span>
             </button>
             <button
               onClick={() => void signOut(auth)}
-              className="p-2 rounded-xl bg-[#f5faf6] border border-[#cfe3d5] text-[#3a5a46] hover:text-[#132a1c] hover:bg-[#eef7f0] transition-colors"
+              className="p-2 rounded-xl bg-[#F8F9FA] dark:bg-[#0B0D10] border border-[#E5E7EB] dark:border-[#222730] text-[#525866] dark:text-[#A1A8B3] hover:text-[#DC2626] dark:hover:text-[#EF4444] hover:border-[#FECACA] dark:hover:border-[#991B1B] transition-colors"
               title="Sign Out"
               aria-label="Sign out owner session"
             >
@@ -289,19 +351,50 @@ export default function App() {
 
         {/* Owner-Only Live Profile Editor Modal */}
         {isOwner && (
-          <EditProfileModal
-            isOpen={editProfileModalOpen}
-            onClose={() => setEditProfileModalOpen(false)}
-            personalInfo={personalInfo}
-            onUpdate={(updated) => setPersonalInfo(updated)}
-            user={currentUser}
-          />
+          <>
+            <EditProfileModal
+              isOpen={editProfileModalOpen}
+              onClose={() => setEditProfileModalOpen(false)}
+              personalInfo={personalInfo}
+              onUpdate={(updated) => setPersonalInfo(updated)}
+              user={currentUser}
+            />
+            <OwnerInboxModal
+              isOpen={ownerInboxModalOpen}
+              onClose={() => setOwnerInboxModalOpen(false)}
+              user={currentUser}
+            />
+          </>
         )}
 
         {/* Minimax Connect-4 Interactive AI Arena */}
         <ConnectFourGameModal
           isOpen={gameModalOpen}
           onClose={() => setGameModalOpen(false)}
+        />
+
+        {/* Live Speech-to-Speech Recruiter Translator */}
+        <LiveTranslatorModal
+          isOpen={translatorModalOpen}
+          onClose={() => setTranslatorModalOpen(false)}
+          user={currentUser}
+        />
+
+        {/* Shared Project Detail Modal */}
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+
+        {/* End-of-Page Wrap-Up Modal */}
+        <TheEndModal
+          isOpen={theEndModalOpen}
+          onOpenAuto={() => setTheEndModalOpen(true)}
+          onClose={() => setTheEndModalOpen(false)}
+          reducedMotion={reducedMotion}
+          onOpenResume={() => setResumeModalOpen(true)}
+          onSelectProject={(project) => setSelectedProject(project)}
+          onLaunchGame={() => setGameModalOpen(true)}
         />
       </div>
     </MotionConfig>

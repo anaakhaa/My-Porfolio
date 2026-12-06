@@ -44,6 +44,7 @@ A modern, executive portfolio web application built for **Anakha R.**, an Artifi
 | **Cloud Firestore** | Live portfolio CMS | Real-time `onSnapshot` listener and `setDoc` mutations on `/portfolio/profile`, protected by `firestore.rules` and audited with `@firebase/eslint-plugin-security-rules`. |
 | **GitHub REST API** | Live developer telemetry | Fetches public profile, repositories, language breakdown, and recent events from `api.github.com/users/anaakhaa`. |
 | **GitHub Contributions API** | Multi-year activity heatmap | Retrieves historical daily contribution grids from `github-contributions-api.jogruber.de`. |
+| **EmailJS (`@emailjs/browser`)** | Contact form email delivery | Delivers visitor inquiries directly to the owner's email when configured (`VITE_EMAILJS_*`), with FormSubmit AJAX and Gmail/`mailto:` fallback. |
 | **Web Audio API** | Game audio feedback | Zero-asset synthesized sound cues for moves, wins, and AI turns in `src/utils/gameAudio.ts`. |
 
 ---

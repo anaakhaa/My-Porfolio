@@ -1,38 +1,75 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { Menu, X, FileText, Github, Linkedin, Edit3 } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  Menu,
+  X,
+  FileText,
+  Sun,
+  Moon,
+  Volume2,
+  VolumeX,
+  Sparkles,
+  Smile,
+  MousePointer2,
+  Accessibility,
+} from 'lucide-react';
 import { PersonalInfo } from '../data/portfolioData';
-import { springTabTransition, EXECUTIVE_EASE } from './motionPrimitives';
+import { springTabTransition, STANDARD_EASE } from './motionPrimitives';
+import { studioAudio } from '../utils/studioAudio';
+import { ComfortSettingsPopover } from './ComfortSettingsPopover';
 
 interface NavbarProps {
   onOpenResume: () => void;
   personalInfo: PersonalInfo;
-  isOwner: boolean;
-  onOpenEditProfile: () => void;
+  isDark: boolean;
+  onToggleTheme: () => void;
+  soundEnabled: boolean;
+  onToggleSound: () => void;
+  reducedMotion: boolean;
+  onToggleReducedMotion: () => void;
+  mascotEnabled: boolean;
+  onToggleMascot: () => void;
+  cursorEnabled: boolean;
+  onToggleCursor: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   onOpenResume,
   personalInfo,
-  isOwner,
-  onOpenEditProfile,
+  isDark,
+  onToggleTheme,
+  soundEnabled,
+  onToggleSound,
+  reducedMotion,
+  onToggleReducedMotion,
+  mascotEnabled,
+  onToggleMascot,
+  cursorEnabled,
+  onToggleCursor,
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [comfortOpen, setComfortOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 240,
-    damping: 32,
-    restDelta: 0.001,
-  });
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
 
-      const sections = ['home', 'about', 'education', 'skills', 'projects', 'github-activity', 'ai-lab', 'certifications', 'experience', 'achievements', 'contact'];
+      const sections = [
+        'home',
+        'about',
+        'education',
+        'skills',
+        'projects',
+        'github-activity',
+        'ai-lab',
+        'certifications',
+        'experience',
+        'achievements',
+        'endorsements',
+        'contact',
+      ];
       const scrollPosition = window.scrollY + 200;
 
       for (const section of sections) {
@@ -54,6 +91,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const navLinks = [
     { name: 'About', href: '#about' },
+    { name: 'Projects', href: '#projects' },
+    { name: 'AI Lab', href: '#ai-lab' },
+    { name: 'Experience', href: '#experience' },
+    { name: 'Contact', href: '#contact' },
+  ];
+
+  const allMobileLinks = [
+    { name: 'About', href: '#about' },
     { name: 'Education', href: '#education' },
     { name: 'Skills', href: '#skills' },
     { name: 'Projects', href: '#projects' },
@@ -61,7 +106,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     { name: 'AI Lab', href: '#ai-lab' },
     { name: 'Certifications', href: '#certifications' },
     { name: 'Experience', href: '#experience' },
-    { name: 'Achievements', href: '#achievements' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -69,182 +113,226 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-white/95 backdrop-blur-md border-b border-[#cfe3d5] shadow-sm py-3'
-          : 'bg-white/80 backdrop-blur-sm border-b border-[#cfe3d5]/50 py-4'
+          ? 'bg-white/95 dark:bg-[#0B0D10]/95 backdrop-blur-md border-b border-[#E5E7EB] dark:border-[#222730] shadow-sm py-3'
+          : 'bg-white/85 dark:bg-[#0B0D10]/85 backdrop-blur-sm border-b border-[#E5E7EB]/70 dark:border-[#222730]/70 py-3.5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Logo / Brand */}
-          <a href="#home" className="flex items-center gap-2.5 group">
-            <motion.div
-              whileHover={{ scale: 1.06, rotate: -2 }}
-              whileTap={{ scale: 0.96 }}
-              className="w-10 h-10 rounded-xl bg-white border border-[#cfe3d5] overflow-hidden flex items-center justify-center shadow-sm flex-shrink-0"
-            >
-              <img
-                src="/assets/aistudio/Gemini_Generated_Image_tb6qcmtb6qcmtb6q_8b9a4057.png"
-                alt="Anakha R. monogram"
-                className="w-full h-full object-cover object-[50%_44%] scale-[2.6]"
-              />
-            </motion.div>
-            <div className="flex flex-col">
-              <span className="font-bold tracking-tight text-[#132a1c] group-hover:text-[#245c3d] transition-colors">
-                {personalInfo.name}
-              </span>
-              <span className="text-xs text-[#587a64] hidden sm:inline-block font-mono">
-                AI Postgraduate
-              </span>
-            </div>
+        <div className="flex items-center justify-between gap-8">
+          {/* Zone 1: Pure Typographic Wordmark (No Logo) */}
+          <a
+            href="#home"
+            onClick={() => studioAudio.playTick()}
+            data-cursor-label="Home"
+            className="inline-flex items-baseline gap-1.5 group whitespace-nowrap shrink-0"
+          >
+            <span className="font-extrabold text-base tracking-tight text-[#111317] dark:text-[#F8F9FA] group-hover:text-[#2563EB] dark:group-hover:text-[#3B82F6] transition-colors whitespace-nowrap shrink-0">
+              {personalInfo.name}
+            </span>
           </a>
 
-          {/* Desktop Nav Links with sliding active pill */}
-          <nav className="hidden xl:flex items-center gap-1 bg-[#f5faf6] border border-[#cfe3d5] rounded-full px-3 py-1.5">
+          {/* Zone 2: Clean 5 Text Navigation Links with One Blue sliding underline */}
+          <nav className="hidden md:flex items-center gap-7">
             {navLinks.map((link) => {
-              const isActive = activeSection === link.href.substring(1);
+              const sectionKey = link.href.substring(1);
+              const isActive = activeSection === sectionKey;
               return (
                 <a
                   key={link.name}
                   href={link.href}
-                  className={`relative px-3 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  onClick={() => studioAudio.playTick()}
+                  data-cursor-label={link.name}
+                  className={`relative py-1.5 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
                     isActive
-                      ? 'text-white font-bold'
-                      : 'text-[#3a5a46] hover:text-[#132a1c]'
+                      ? 'text-[#2563EB] dark:text-[#3B82F6]'
+                      : 'text-[#525866] dark:text-[#A1A8B3] hover:text-[#111317] dark:hover:text-[#F8F9FA]'
                   }`}
                 >
+                  <span>{link.name}</span>
                   {isActive && (
                     <motion.span
-                      layoutId="activeNavPill"
+                      layoutId="activeNavUnderline"
                       transition={springTabTransition}
-                      className="absolute inset-0 rounded-full bg-[#245c3d] shadow-sm -z-0"
+                      className="absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-[#2563EB] dark:bg-[#3B82F6]"
                     />
                   )}
-                  <span className="relative z-10">{link.name}</span>
                 </a>
               );
             })}
           </nav>
 
-          {/* Action Buttons */}
-          <div className="hidden sm:flex items-center gap-2.5">
-            {isOwner && (
-              <motion.button
-                whileHover={{ y: -1 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={onOpenEditProfile}
-                className="p-2 rounded-xl bg-[#d9efe0] border border-[#a8d5ba] text-[#132a1c] hover:bg-[#c8e8d3] transition-colors flex items-center gap-1.5 text-xs font-bold px-3"
-                title="Edit Live Portfolio"
-              >
-                <Edit3 className="w-3.5 h-3.5 text-[#245c3d]" />
-                <span className="hidden md:inline">Edit Live</span>
-              </motion.button>
-            )}
-            <motion.a
-              whileHover={{ y: -1 }}
-              whileTap={{ scale: 0.97 }}
-              href={personalInfo.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-xl bg-[#f5faf6] border border-[#cfe3d5] text-[#3a5a46] hover:text-[#132a1c] hover:bg-[#eef7f0] transition-colors"
-              aria-label="GitHub Profile"
-            >
-              <Github className="w-4 h-4" />
-            </motion.a>
-            <motion.a
-              whileHover={{ y: -1 }}
-              whileTap={{ scale: 0.97 }}
-              href={personalInfo.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-xl bg-[#f5faf6] border border-[#cfe3d5] text-[#3a5a46] hover:text-[#132a1c] hover:bg-[#eef7f0] transition-colors"
-              aria-label="LinkedIn Profile"
-            >
-              <Linkedin className="w-4 h-4" />
-            </motion.a>
+          {/* Zone 3: Theme Toggle + Accessibility + Resume + Mobile Menu */}
+          <div className="flex items-center gap-2 shrink-0">
             <motion.button
+              type="button"
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.96 }}
+              data-accessibility-trigger="true"
+              onClick={() => {
+                studioAudio.playTick();
+                setComfortOpen((prev) => !prev);
+              }}
+              aria-expanded={comfortOpen}
+              aria-label="Accessibility and comfort settings"
+              data-cursor-label="Comfort"
+              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-full border text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                comfortOpen
+                  ? 'bg-[#EFF6FF] dark:bg-[#172554]/60 border-[#2563EB] dark:border-[#3B82F6] text-[#2563EB] dark:text-[#60A5FA]'
+                  : 'bg-[#F8F9FA] dark:bg-[#12151A] border-[#E5E7EB] dark:border-[#222730] text-[#111317] dark:text-[#F8F9FA] hover:border-[#2563EB] dark:hover:border-[#3B82F6]'
+              }`}
+            >
+              <Accessibility className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#3B82F6] shrink-0" />
+              <span className="hidden sm:inline">Accessibility</span>
+            </motion.button>
+
+            <motion.button
+              type="button"
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.94 }}
+              onClick={() => {
+                studioAudio.playWhoosh();
+                onToggleTheme();
+              }}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              data-cursor-label={isDark ? 'Light' : 'Dark'}
+              className="p-2 rounded-full bg-[#F8F9FA] dark:bg-[#12151A] border border-[#E5E7EB] dark:border-[#222730] text-[#525866] dark:text-[#A1A8B3] hover:text-[#2563EB] dark:hover:text-[#3B82F6] hover:border-[#2563EB] dark:hover:border-[#3B82F6] transition-colors"
+            >
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </motion.button>
+
+            <motion.button
+              type="button"
               whileHover={{ y: -1.5 }}
               whileTap={{ scale: 0.97 }}
-              onClick={onOpenResume}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#245c3d] text-white font-bold text-xs hover:bg-[#1c4a31] shadow-sm transition-colors"
+              onClick={() => {
+                studioAudio.playPop();
+                onOpenResume();
+              }}
+              data-cursor-label="Open CV"
+              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] dark:bg-[#3B82F6] dark:hover:bg-[#60A5FA] text-white font-bold text-xs shadow-sm transition-colors whitespace-nowrap shrink-0"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Resume</span>
             </motion.button>
-          </div>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="xl:hidden p-2 rounded-xl bg-[#f5faf6] border border-[#cfe3d5] text-[#132a1c] hover:bg-[#eef7f0]"
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+            <button
+              type="button"
+              onClick={() => {
+                studioAudio.playTick();
+                setMobileMenuOpen(!mobileMenuOpen);
+              }}
+              className="md:hidden p-2 rounded-xl bg-[#F8F9FA] dark:bg-[#12151A] border border-[#E5E7EB] dark:border-[#222730] text-[#111317] dark:text-[#F8F9FA] transition-colors"
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Scroll Reading Progress Bar */}
-      <motion.div
-        style={{ scaleX }}
-        className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#7ab893] via-[#245c3d] to-[#5b9a74] origin-left pointer-events-none"
-      />
-
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2, ease: EXECUTIVE_EASE }}
-            className="xl:hidden absolute top-full left-0 right-0 bg-white/95 backdrop-blur-xl border-b border-[#cfe3d5] p-5 shadow-xl"
+            transition={{ duration: 0.2, ease: STANDARD_EASE }}
+            className="md:hidden absolute top-full left-0 right-0 bg-white/98 dark:bg-[#0B0D10]/98 backdrop-blur-xl border-b border-[#E5E7EB] dark:border-[#222730] p-5 shadow-xl"
           >
-            <div className="flex flex-col gap-2">
-              {navLinks.map((link) => {
+            <div className="grid grid-cols-2 gap-2">
+              {allMobileLinks.map((link) => {
                 const isActive = activeSection === link.href.substring(1);
                 return (
                   <a
                     key={link.name}
                     href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
+                    onClick={() => {
+                      studioAudio.playTick();
+                      setMobileMenuOpen(false);
+                    }}
+                    className={`px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-colors ${
                       isActive
-                        ? 'bg-[#245c3d] text-white font-bold'
-                        : 'text-[#3a5a46] hover:bg-[#f5faf6] hover:text-[#132a1c]'
+                        ? 'bg-[#2563EB] dark:bg-[#3B82F6] text-white font-bold'
+                        : 'text-[#525866] dark:text-[#A1A8B3] hover:bg-[#F8F9FA] dark:hover:bg-[#12151A] hover:text-[#111317] dark:hover:text-[#F8F9FA]'
                     }`}
                   >
                     {link.name}
                   </a>
                 );
               })}
-              <div className="pt-4 mt-2 border-t border-[#cfe3d5] flex items-center gap-3">
-                {isOwner && (
-                  <button
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      onOpenEditProfile();
-                    }}
-                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#d9efe0] border border-[#a8d5ba] text-[#132a1c] text-xs font-bold"
-                  >
-                    <Edit3 className="w-4 h-4 text-[#245c3d]" />
-                    <span>Edit Live</span>
-                  </button>
-                )}
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onOpenResume();
-                  }}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#245c3d] hover:bg-[#1c4a31] text-white font-bold text-sm shadow-sm flex-1 justify-center"
-                >
-                  <FileText className="w-4 h-4" />
-                  <span>View Resume</span>
-                </button>
-              </div>
             </div>
+
+            <div className="pt-4 mt-4 border-t border-[#E5E7EB] dark:border-[#222730] grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={onToggleMascot}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#F8F9FA] dark:bg-[#12151A] border border-[#E5E7EB] dark:border-[#222730] text-xs font-semibold text-[#525866] dark:text-[#A1A8B3]"
+              >
+                <Smile className={`w-3.5 h-3.5 ${mascotEnabled ? 'text-[#16A34A] dark:text-[#22C55E]' : ''}`} />
+                <span>{mascotEnabled ? 'Mascot On' : 'Mascot Off'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onToggleCursor}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#F8F9FA] dark:bg-[#12151A] border border-[#E5E7EB] dark:border-[#222730] text-xs font-semibold text-[#525866] dark:text-[#A1A8B3]"
+              >
+                <MousePointer2 className={`w-3.5 h-3.5 ${cursorEnabled ? 'text-[#2563EB] dark:text-[#3B82F6]' : ''}`} />
+                <span>{cursorEnabled ? 'Cursor On' : 'Cursor Off'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onToggleSound}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#F8F9FA] dark:bg-[#12151A] border border-[#E5E7EB] dark:border-[#222730] text-xs font-semibold text-[#525866] dark:text-[#A1A8B3]"
+              >
+                {soundEnabled ? (
+                  <Volume2 className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#3B82F6]" />
+                ) : (
+                  <VolumeX className="w-3.5 h-3.5" />
+                )}
+                <span>{soundEnabled ? 'Sound On' : 'Sound Muted'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onToggleReducedMotion}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#F8F9FA] dark:bg-[#12151A] border border-[#E5E7EB] dark:border-[#222730] text-xs font-semibold text-[#525866] dark:text-[#A1A8B3]"
+              >
+                <Sparkles className={`w-3.5 h-3.5 ${!reducedMotion ? 'text-[#CA8A04] dark:text-[#FACC15]' : ''}`} />
+                <span>{reducedMotion ? 'Motion Off' : 'Motion On'}</span>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenResume();
+              }}
+              className="mt-2.5 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] dark:bg-[#3B82F6] text-white font-bold text-xs"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>Resume</span>
+            </button>
           </motion.div>
         )}
       </AnimatePresence>
+      {/* Accessibility Comfort Settings Popover */}
+      <ComfortSettingsPopover
+        isOpen={comfortOpen}
+        onClose={() => setComfortOpen(false)}
+        soundEnabled={soundEnabled}
+        onToggleSound={onToggleSound}
+        reducedMotion={reducedMotion}
+        onToggleReducedMotion={onToggleReducedMotion}
+        mascotEnabled={mascotEnabled}
+        onToggleMascot={onToggleMascot}
+        cursorEnabled={cursorEnabled}
+        onToggleCursor={onToggleCursor}
+      />
     </header>
   );
 };

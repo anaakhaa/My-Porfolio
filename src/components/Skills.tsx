@@ -7,8 +7,9 @@ import {
   fadeUpItemVariants,
   VIEWPORT_CONFIG,
   springTabTransition,
-  EXECUTIVE_EASE,
+  STANDARD_EASE,
 } from './motionPrimitives';
+import { studioAudio } from '../utils/studioAudio';
 
 type SkillTab = 'all' | 'programming' | 'aiMl' | 'dataAnalytics' | 'professional' | 'additionalTech';
 
@@ -49,10 +50,9 @@ export const Skills: React.FC = () => {
   return (
     <section
       id="skills"
-      className="py-20 relative bg-[#f5faf6] border-y border-[#cfe3d5]"
+      className="py-20 relative surface border-y border-[#E5E7EB] dark:border-[#222730] transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -60,28 +60,29 @@ export const Skills: React.FC = () => {
           variants={sectionContainerVariants}
           className="text-center max-w-3xl mx-auto mb-12"
         >
-          <motion.div
+          <motion.p
             variants={fadeUpItemVariants}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#d9efe0] border border-[#a8d5ba] text-[#132a1c] text-xs font-bold mb-3 shadow-sm"
+            className="text-xs font-mono font-semibold uppercase tracking-wider text-[#DC2626] dark:text-[#EF4444] mb-2"
           >
-            <Cpu className="w-3.5 h-3.5 text-[#245c3d]" />
-            <span>Technical Expertise</span>
-          </motion.div>
+            03 · Technical Expertise
+          </motion.p>
           <motion.h2
             variants={fadeUpItemVariants}
-            className="text-3xl sm:text-4xl font-extrabold text-[#132a1c] tracking-tight"
+            className="text-3xl sm:text-4xl font-extrabold text-[#111317] dark:text-[#F8F9FA] tracking-tight text-balance"
           >
-            Skills & <span className="text-[#245c3d] underline decoration-[#a8d5ba]">Competencies</span>
+            Skills &amp;{' '}
+            <span className="font-editorial italic font-normal text-[#2563EB] dark:text-[#3B82F6] underline decoration-[#EAB308] dark:decoration-[#FACC15] underline-offset-4">
+              Competencies
+            </span>
           </motion.h2>
           <motion.p
             variants={fadeUpItemVariants}
-            className="mt-3 text-[#3a5a46] text-sm sm:text-base"
+            className="mt-3 text-[#525866] dark:text-[#A1A8B3] text-sm sm:text-base"
           >
             Comprehensive proficiency across programming, AI/ML libraries, data analysis, and hardware-software systems.
           </motion.p>
         </motion.div>
 
-        {/* Category Navigation Tabs with sliding indicator */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
           {categories.map((cat) => {
             const Icon = cat.icon;
@@ -89,18 +90,23 @@ export const Skills: React.FC = () => {
             return (
               <button
                 key={cat.id}
-                onClick={() => setActiveTab(cat.id)}
-                className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-colors ${
+                type="button"
+                onClick={() => {
+                  studioAudio.playTick();
+                  setActiveTab(cat.id);
+                }}
+                data-cursor-label={cat.label}
+                className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'text-white font-bold'
-                    : 'bg-white text-[#3a5a46] hover:text-[#132a1c] hover:bg-[#eef7f0] border border-[#cfe3d5]'
+                    : 'bg-white dark:bg-[#0B0D10] text-[#525866] dark:text-[#A1A8B3] hover:text-[#111317] dark:hover:text-[#F8F9FA] border border-[#E5E7EB] dark:border-[#222730]'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="skillsActiveTab"
                     transition={springTabTransition}
-                    className="absolute inset-0 rounded-xl bg-[#245c3d] shadow-sm"
+                    className="absolute inset-0 rounded-xl bg-[#2563EB] dark:bg-[#3B82F6] shadow-sm"
                   />
                 )}
                 <Icon className="w-4 h-4 relative z-10" />
@@ -110,42 +116,42 @@ export const Skills: React.FC = () => {
           })}
         </div>
 
-        {/* Skills Grid with smooth filter transitions */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: EXECUTIVE_EASE }}
-            className="max-w-5xl mx-auto space-y-8"
+            transition={{ duration: 0.25, ease: STANDARD_EASE }}
+            className="max-w-5xl mx-auto space-y-6"
           >
             {getFilteredSkills().map((group, idx) => (
               <motion.div
                 key={'category' in group ? group.category : group.title}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: idx * 0.06, ease: EXECUTIVE_EASE }}
-                className="bg-white border border-[#cfe3d5] rounded-3xl p-6 sm:p-8 shadow-sm"
+                transition={{ duration: 0.32, delay: idx * 0.05, ease: STANDARD_EASE }}
+                className="bg-white dark:bg-[#0B0D10] border border-[#E5E7EB] dark:border-[#222730] rounded-3xl p-6 sm:p-8 shadow-sm"
               >
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-3 h-8 rounded-full bg-[#7ab893]" />
-                  <h3 className="text-lg sm:text-xl font-bold text-[#132a1c]">
+                <div className="flex items-center justify-between gap-3 mb-5 pb-3 border-b border-[#E5E7EB] dark:border-[#222730]">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#111317] dark:text-[#F8F9FA]">
                     {'category' in group ? group.category : group.title}
                   </h3>
+                  <span className="text-xs font-mono tabular-nums text-[#DC2626] dark:text-[#EF4444] font-semibold">
+                    {group.items.length} skills
+                  </span>
                 </div>
                 <div className="flex flex-wrap gap-2.5">
                   {group.items.map((skill, sIdx) => (
                     <motion.div
                       key={skill}
-                      initial={{ opacity: 0, scale: 0.94 }}
+                      initial={{ opacity: 0, scale: 0.95 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.22, delay: Math.min(sIdx * 0.025, 0.25), ease: EXECUTIVE_EASE }}
+                      transition={{ duration: 0.2, delay: Math.min(sIdx * 0.02, 0.2), ease: STANDARD_EASE }}
                       whileHover={{ y: -2 }}
-                      className="px-4 py-2 rounded-xl bg-[#f5faf6] border border-[#cfe3d5] text-[#132a1c] text-xs sm:text-sm font-medium hover:border-[#7ab893] hover:bg-[#d9efe0]/70 transition-colors flex items-center gap-2 group"
+                      className="px-4 py-2 rounded-xl surface border border-[#E5E7EB] dark:border-[#222730] text-[#111317] dark:text-[#F8F9FA] text-xs sm:text-sm font-medium hover:border-[#2563EB] dark:hover:border-[#3B82F6] hover:bg-[#EFF6FF] dark:hover:bg-[#172554]/40 transition-colors"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#245c3d] group-hover:scale-150 transition-transform" />
-                      <span>{skill}</span>
+                      {skill}
                     </motion.div>
                   ))}
                 </div>

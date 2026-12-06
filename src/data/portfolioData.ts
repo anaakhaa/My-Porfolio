@@ -67,9 +67,9 @@ export interface PersonalInfo {
 
 export const DEFAULT_PERSONAL_INFO: PersonalInfo = {
   name: "Anakha R.",
-  title: "Artificial Intelligence Postgraduate & Machine Learning Specialist",
-  tagline: "Artificial Intelligence | Machine Learning | Data Science",
-  summary: "Postgraduate in Artificial Intelligence with combined expertise in Electronics and Artificial Intelligence. Proficient in artificial intelligence, machine learning, data analysis, Python, and programming. Practical experience through academic research and technical initiatives in implementing AI technologies, working with data, and developing user-centric solutions. Passionate about continuous learning, research, and emerging technologies. Based in India and open to remote and global relocation opportunities.",
+  title: "Artificial Intelligence Postgraduate",
+  tagline: "Open to Remote & Global Relocation",
+  summary: "Artificial Intelligence postgraduate bridging Electronics foundations with applied AI, NLP, and data-driven engineering. Experienced in turning academic research and Python-based models into reliable, user-centric systems—from sensor-level telemetry to transformer pipelines. Based in India and open to remote roles and global relocation.",
   email: "anakharejaniremesh227@gmail.com",
   phone: "+919188239227",
   location: "India (Open to Global Relocation)",

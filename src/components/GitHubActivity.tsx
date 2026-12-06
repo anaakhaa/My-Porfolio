@@ -19,8 +19,9 @@ import {
   fadeUpItemVariants,
   VIEWPORT_CONFIG,
   springTabTransition,
-  EXECUTIVE_EASE,
+  STANDARD_EASE,
 } from './motionPrimitives';
+import { studioAudio } from '../utils/studioAudio';
 
 interface GitHubActivityProps {
   personalInfo: PersonalInfo;
@@ -119,31 +120,31 @@ function formatRelativeDate(isoTimestamp: string): string {
 function getLevelColorClass(level: 0 | 1 | 2 | 3 | 4): string {
   switch (level) {
     case 0:
-      return 'bg-[#eef7f0] border-[#d7eadc]';
+      return 'bg-[#F8F9FA] dark:bg-[#12151A] border-[#E5E7EB] dark:border-[#222730]';
     case 1:
-      return 'bg-[#b9e2c7] border-[#9fd4b1]';
+      return 'bg-[#DCFCE7] dark:bg-[#052E16] border-[#BBF7D0] dark:border-[#14532D]';
     case 2:
-      return 'bg-[#7ab893] border-[#66a880]';
+      return 'bg-[#86EFAC] dark:bg-[#166534] border-[#4ADE80] dark:border-[#15803D]';
     case 3:
-      return 'bg-[#448962] border-[#387553]';
+      return 'bg-[#22C55E] dark:bg-[#16A34A] border-[#16A34A] dark:border-[#22C55E]';
     case 4:
-      return 'bg-[#245c3d] border-[#1b472f]';
+      return 'bg-[#15803D] dark:bg-[#22C55E] border-[#166534] dark:border-[#4ADE80]';
   }
 }
 
 function getLanguageColor(language: string): string {
   const palette: Record<string, string> = {
-    Python: '#245c3d',
-    TypeScript: '#448962',
-    JavaScript: '#6aa885',
-    HTML: '#8bc4a1',
-    CSS: '#a8d5ba',
-    R: '#316e4b',
-    C: '#587a64',
-    'C++': '#3a5a46',
-    'Jupyter Notebook': '#7ab893',
+    Python: '#2563EB',
+    TypeScript: '#111317',
+    JavaScript: '#EAB308',
+    HTML: '#DC2626',
+    CSS: '#16A34A',
+    R: '#3B82F6',
+    C: '#6B7280',
+    'C++': '#4B5563',
+    'Jupyter Notebook': '#22C55E',
   };
-  return palette[language] ?? '#94b8a1';
+  return palette[language] ?? '#9CA3AF';
 }
 
 export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) => {
@@ -355,7 +356,7 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
   return (
     <section
       id="github-activity"
-      className="py-20 relative bg-[#f5faf6] border-y border-[#cfe3d5]"
+      className="py-20 relative surface border-y border-[#E5E7EB] dark:border-[#222730] transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -367,19 +368,22 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
           className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
         >
           <motion.div variants={fadeUpItemVariants} className="max-w-2xl">
-            <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#245c3d] mb-2">
-              Open Source & Engineering Velocity
+            <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#DC2626] dark:text-[#EF4444] mb-2">
+              05 · Open Source &amp; Velocity
             </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#132a1c] tracking-tight text-balance">
-              GitHub Activity & <span className="text-[#245c3d] underline decoration-[#a8d5ba]">Contributions</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111317] dark:text-[#F8F9FA] tracking-tight text-balance">
+              GitHub Activity &amp;{' '}
+              <span className="font-editorial italic font-normal text-[#2563EB] dark:text-[#3B82F6] underline decoration-[#EAB308] dark:decoration-[#FACC15] underline-offset-4">
+                Contributions
+              </span>
             </h2>
-            <p className="mt-3 text-[#3a5a46] text-sm sm:text-base">
+            <p className="mt-3 text-[#525866] dark:text-[#A1A8B3] text-sm sm:text-base">
               Live commit cadence, repository stack distribution, and recent development activity pulled directly from GitHub for{' '}
               <a
                 href={`https://github.com/${username}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono font-semibold text-[#245c3d] hover:underline"
+                className="font-mono font-semibold text-[#2563EB] dark:text-[#3B82F6] hover:underline"
               >
                 @{username}
               </a>
@@ -389,7 +393,7 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
 
           <motion.div variants={fadeUpItemVariants} className="flex flex-wrap items-center gap-3 shrink-0">
             {lastFetchedAt && !loading && (
-              <span className="text-xs font-mono tabular-nums text-[#587a64]">
+              <span className="text-xs font-mono tabular-nums text-[#16A34A] dark:text-[#22C55E]">
                 Synced {lastFetchedAt}
               </span>
             )}
@@ -397,11 +401,15 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
               whileHover={{ y: -1.5 }}
               whileTap={{ scale: 0.97 }}
               type="button"
-              onClick={() => void fetchGitHubData()}
+              onClick={() => {
+                studioAudio.playTick();
+                void fetchGitHubData();
+              }}
               disabled={loading}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#cfe3d5] hover:border-[#7ab893] hover:bg-[#eef7f0] text-[#132a1c] text-xs font-semibold transition-colors disabled:opacity-60 whitespace-nowrap shrink-0"
+              data-cursor-label="Sync"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-[#0B0D10] border border-[#E5E7EB] dark:border-[#222730] hover:border-[#2563EB] dark:hover:border-[#3B82F6] text-[#111317] dark:text-[#F8F9FA] text-xs font-semibold transition-colors disabled:opacity-60 whitespace-nowrap shrink-0"
             >
-              <RefreshCw className={`w-3.5 h-3.5 text-[#245c3d] ${loading ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 text-[#2563EB] dark:text-[#3B82F6] ${loading ? 'animate-spin' : ''}`} />
               <span>{loading ? 'Syncing...' : 'Refresh'}</span>
             </motion.button>
             <motion.a
@@ -410,7 +418,9 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
               href={user?.html_url ?? `https://github.com/${username}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#245c3d] hover:bg-[#1c4a31] text-white text-xs font-bold shadow-sm transition-colors whitespace-nowrap shrink-0"
+              onClick={() => studioAudio.playTick()}
+              data-cursor-label="Profile"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] dark:bg-[#3B82F6] dark:hover:bg-[#60A5FA] text-white text-xs font-bold shadow-sm transition-colors whitespace-nowrap shrink-0"
             >
               <span>View GitHub Profile</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -425,19 +435,22 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="bg-white border border-amber-300 rounded-2xl p-6 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              className="bg-white dark:bg-[#0B0D10] border border-[#FACC15] dark:border-[#CA8A04] rounded-2xl p-6 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               <div className="flex items-start gap-3">
-                <AlertCircle className="w-5 h-5 text-amber-700 flex-shrink-0 mt-0.5" />
+                <AlertCircle className="w-5 h-5 text-[#CA8A04] dark:text-[#FACC15] flex-shrink-0 mt-0.5" />
                 <div>
-                  <h3 className="text-sm font-bold text-[#132a1c]">Live GitHub Sync Interrupted</h3>
-                  <p className="text-xs text-[#3a5a46] mt-1">{error}</p>
+                  <h3 className="text-sm font-bold text-[#111317] dark:text-[#F8F9FA]">Live GitHub Sync Interrupted</h3>
+                  <p className="text-xs text-[#525866] dark:text-[#A1A8B3] mt-1">{error}</p>
                 </div>
               </div>
               <button
                 type="button"
-                onClick={() => void fetchGitHubData()}
-                className="px-4 py-2 rounded-xl bg-[#245c3d] hover:bg-[#1c4a31] text-white text-xs font-bold transition-colors whitespace-nowrap shrink-0"
+                onClick={() => {
+                  studioAudio.playTick();
+                  void fetchGitHubData();
+                }}
+                className="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] dark:bg-[#3B82F6] dark:hover:bg-[#60A5FA] text-white text-xs font-bold transition-colors whitespace-nowrap shrink-0"
               >
                 Retry Sync
               </button>
@@ -445,7 +458,7 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
           )}
         </AnimatePresence>
 
-        {/* 4-Column KPI Strip with Stagger & Hover Lift */}
+        {/* 4-Column KPI Strip */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -459,18 +472,21 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
               icon: GitCommitHorizontal,
               value: metrics.lifetimeContributions,
               sub: `${metrics.rangeContributions} in selected view`,
+              iconColor: 'text-[#16A34A] dark:text-[#22C55E]',
             },
             {
               label: 'Public Repositories',
               icon: FolderGit2,
               value: user?.public_repos ?? repos.length,
               sub: `${metrics.totalStars} stars · ${metrics.totalForks} forks`,
+              iconColor: 'text-[#2563EB] dark:text-[#3B82F6]',
             },
             {
               label: 'Longest Streak',
               icon: Flame,
               value: `${metrics.longestStreak}d`,
               sub: `${metrics.activeDaysCount} active days in range`,
+              iconColor: 'text-[#DC2626] dark:text-[#EF4444]',
             },
             {
               label: 'Primary Stack',
@@ -479,6 +495,7 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
               sub: languageBreakdown[0]
                 ? `${languageBreakdown[0].percentage}% across ${languageBreakdown[0].count} repos`
                 : 'AI & Data Science',
+              iconColor: 'text-[#CA8A04] dark:text-[#FACC15]',
             },
           ].map((kpi) => {
             const Icon = kpi.icon;
@@ -486,21 +503,21 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
               <motion.div
                 key={kpi.label}
                 variants={fadeUpItemVariants}
-                whileHover={{ y: -3, transition: { duration: 0.2, ease: EXECUTIVE_EASE } }}
-                className="bg-white border border-[#cfe3d5] hover:border-[#7ab893] rounded-2xl p-5 transition-colors"
+                whileHover={{ y: -3, transition: { duration: 0.2, ease: STANDARD_EASE } }}
+                className="bg-white dark:bg-[#0B0D10] border border-[#E5E7EB] dark:border-[#222730] hover:border-[#2563EB] dark:hover:border-[#3B82F6] rounded-2xl p-5 transition-colors"
               >
-                <div className="flex items-center justify-between text-xs text-[#587a64] mb-2">
+                <div className="flex items-center justify-between text-xs text-[#6B7280] dark:text-[#9CA3AF] mb-2">
                   <span>{kpi.label}</span>
-                  <Icon className="w-4 h-4 text-[#245c3d]" />
+                  <Icon className={`w-4 h-4 ${kpi.iconColor}`} />
                 </div>
                 {loading ? (
-                  <div className="h-8 w-20 bg-[#eef7f0] rounded animate-pulse" />
+                  <div className="h-8 w-20 bg-[#F8F9FA] dark:bg-[#12151A] rounded animate-pulse" />
                 ) : (
-                  <div className="text-2xl sm:text-3xl font-extrabold text-[#132a1c] font-mono tabular-nums truncate">
+                  <div className="text-2xl sm:text-3xl font-extrabold text-[#111317] dark:text-[#F8F9FA] font-mono tabular-nums truncate">
                     {kpi.value}
                   </div>
                 )}
-                <p className="mt-1.5 text-xs text-[#3a5a46] font-mono tabular-nums truncate">
+                <p className="mt-1.5 text-xs text-[#525866] dark:text-[#A1A8B3] font-mono tabular-nums truncate">
                   {kpi.sub}
                 </p>
               </motion.div>
@@ -508,46 +525,46 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
           })}
         </motion.div>
 
-        {/* Interactive Contribution Heatmap Card */}
+        {/* Interactive Contribution Heatmap Card (5-step Green nodes) */}
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={VIEWPORT_CONFIG}
           variants={fadeUpItemVariants}
-          className="bg-white border border-[#cfe3d5] rounded-3xl p-6 sm:p-8 mb-8"
+          className="bg-white dark:bg-[#0B0D10] border border-[#E5E7EB] dark:border-[#222730] rounded-3xl p-6 sm:p-8 mb-8"
         >
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-6 border-b border-[#cfe3d5]">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-6 border-b border-[#E5E7EB] dark:border-[#222730]">
             <div>
-              <h3 className="text-lg font-bold text-[#132a1c] flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-[#245c3d]" />
+              <h3 className="text-lg font-bold text-[#111317] dark:text-[#F8F9FA] flex items-center gap-2">
+                <Calendar className="w-4 h-4 text-[#16A34A] dark:text-[#22C55E]" />
                 <span>Contribution Heatmap</span>
               </h3>
-              <p className="text-xs text-[#587a64] mt-1 font-mono tabular-nums min-h-[1rem]">
+              <p className="text-xs text-[#6B7280] dark:text-[#9CA3AF] mt-1 font-mono tabular-nums min-h-[1rem]">
                 {hoveredDay
                   ? `${formatDateLabel(hoveredDay.date)} · ${hoveredDay.count} ${hoveredDay.count === 1 ? 'contribution' : 'contributions'}`
                   : `${metrics.rangeContributions} contributions across ${displayedDays.length} days · Hover any square to inspect`}
               </p>
             </div>
 
-            {/* Segmented Range Controls with layoutId spring highlight */}
-            <div className="flex flex-wrap items-center gap-1 p-1 bg-[#f5faf6] border border-[#cfe3d5] rounded-xl self-start lg:self-auto">
+            <div className="flex flex-wrap items-center gap-1 p-1 surface border border-[#E5E7EB] dark:border-[#222730] rounded-xl self-start lg:self-auto">
               <button
                 type="button"
                 onClick={() => {
+                  studioAudio.playTick();
                   setSelectedRange('lastYear');
                   setHoveredDay(null);
                 }}
                 className={`relative px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                   selectedRange === 'lastYear'
                     ? 'text-white font-semibold'
-                    : 'text-[#3a5a46] hover:text-[#132a1c]'
+                    : 'text-[#525866] dark:text-[#A1A8B3] hover:text-[#111317] dark:hover:text-[#F8F9FA]'
                 }`}
               >
                 {selectedRange === 'lastYear' && (
                   <motion.span
                     layoutId="githubRangeTab"
                     transition={springTabTransition}
-                    className="absolute inset-0 rounded-lg bg-[#245c3d]"
+                    className="absolute inset-0 rounded-lg bg-[#2563EB] dark:bg-[#3B82F6]"
                   />
                 )}
                 <span className="relative z-10">Last 12 Months</span>
@@ -559,20 +576,21 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
                     key={yr}
                     type="button"
                     onClick={() => {
+                      studioAudio.playTick();
                       setSelectedRange(yr);
                       setHoveredDay(null);
                     }}
                     className={`relative px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors whitespace-nowrap shrink-0 ${
                       isActive
                         ? 'text-white font-semibold'
-                        : 'text-[#3a5a46] hover:text-[#132a1c]'
+                        : 'text-[#525866] dark:text-[#A1A8B3] hover:text-[#111317] dark:hover:text-[#F8F9FA]'
                     }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="githubRangeTab"
                         transition={springTabTransition}
-                        className="absolute inset-0 rounded-lg bg-[#245c3d]"
+                        className="absolute inset-0 rounded-lg bg-[#2563EB] dark:bg-[#3B82F6]"
                       />
                     )}
                     <span className="relative z-10">{yr}</span>
@@ -583,9 +601,9 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
           </div>
 
           {loading ? (
-            <div className="h-36 w-full bg-[#f5faf6] border border-[#cfe3d5] rounded-2xl animate-pulse" />
+            <div className="h-36 w-full surface border border-[#E5E7EB] dark:border-[#222730] rounded-2xl animate-pulse" />
           ) : heatmapMatrix.weeks.length === 0 ? (
-            <div className="py-12 text-center text-sm text-[#587a64]">
+            <div className="py-12 text-center text-sm text-[#6B7280] dark:text-[#9CA3AF]">
               No contribution calendar records available for this period.
             </div>
           ) : (
@@ -595,26 +613,24 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.25, ease: EXECUTIVE_EASE }}
+                transition={{ duration: 0.25, ease: STANDARD_EASE }}
                 className="overflow-x-auto pb-2"
               >
                 <div className="inline-block min-w-[720px] w-full">
-                  {/* Month Axis */}
                   <div className="flex items-center pl-8 mb-2 relative h-4">
                     {heatmapMatrix.monthLabels.map((m, idx) => (
                       <span
                         key={`${m.label}-${idx}`}
                         style={{ left: `${(m.colIndex / heatmapMatrix.weeks.length) * 100}%` }}
-                        className="absolute text-[11px] font-mono text-[#587a64]"
+                        className="absolute text-[11px] font-mono text-[#6B7280] dark:text-[#9CA3AF]"
                       >
                         {m.label}
                       </span>
                     ))}
                   </div>
 
-                  {/* Day Labels + 7-Row Grid */}
                   <div className="flex gap-2">
-                    <div className="flex flex-col justify-between py-0.5 text-[10px] font-mono text-[#587a64] w-6 select-none">
+                    <div className="flex flex-col justify-between py-0.5 text-[10px] font-mono text-[#6B7280] dark:text-[#9CA3AF] w-6 select-none">
                       <span>Mon</span>
                       <span>Wed</span>
                       <span>Fri</span>
@@ -643,7 +659,7 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
                                 onFocus={() => setHoveredDay(day)}
                                 aria-label={`${formatDateLabel(day.date)}: ${day.count} contributions`}
                                 title={`${formatDateLabel(day.date)} — ${day.count} ${day.count === 1 ? 'contribution' : 'contributions'}`}
-                                className={`aspect-square w-full min-w-[10px] rounded-[3px] border transition-transform duration-150 hover:scale-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#245c3d] ${getLevelColorClass(
+                                className={`aspect-square w-full min-w-[10px] rounded-[3px] border transition-transform duration-150 hover:scale-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:focus-visible:ring-[#3B82F6] ${getLevelColorClass(
                                   day.level
                                 )}`}
                               />
@@ -656,8 +672,7 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
                     </div>
                   </div>
 
-                  {/* Legend */}
-                  <div className="mt-4 flex items-center justify-between text-[11px] font-mono text-[#587a64]">
+                  <div className="mt-4 flex items-center justify-between text-[11px] font-mono text-[#6B7280] dark:text-[#9CA3AF]">
                     <span>
                       {selectedRange === 'lastYear' ? 'Rolling 52-week contribution window' : `Calendar year ${selectedRange}`}
                     </span>
@@ -679,32 +694,31 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
           )}
         </motion.div>
 
-        {/* Bottom Split: Language Stack & Recent Commits (5 cols) + Active Repositories (7 cols) */}
+        {/* Bottom Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Left Column: Language Distribution + Recent Activity */}
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={VIEWPORT_CONFIG}
             variants={fadeUpItemVariants}
-            className="lg:col-span-5 bg-white border border-[#cfe3d5] rounded-3xl p-6 sm:p-7 flex flex-col justify-between"
+            className="lg:col-span-5 bg-white dark:bg-[#0B0D10] border border-[#E5E7EB] dark:border-[#222730] rounded-3xl p-6 sm:p-7 flex flex-col justify-between"
           >
             <div>
-              <h3 className="text-base font-bold text-[#132a1c] mb-1">Language Footprint</h3>
-              <p className="text-xs text-[#587a64] mb-4">
+              <h3 className="text-base font-bold text-[#111317] dark:text-[#F8F9FA] mb-1">Language Footprint</h3>
+              <p className="text-xs text-[#6B7280] dark:text-[#9CA3AF] mb-4">
                 Distribution across public non-fork repositories
               </p>
 
               {loading ? (
-                <div className="h-3 w-full bg-[#eef7f0] rounded-full animate-pulse mb-6" />
+                <div className="h-3 w-full surface rounded-full animate-pulse mb-6" />
               ) : languageBreakdown.length > 0 ? (
                 <>
                   <motion.div
                     initial={{ scaleX: 0 }}
                     whileInView={{ scaleX: 1 }}
                     viewport={VIEWPORT_CONFIG}
-                    transition={{ duration: 0.65, ease: EXECUTIVE_EASE }}
-                    className="h-3 w-full rounded-full overflow-hidden flex bg-[#eef7f0] mb-4 origin-left"
+                    transition={{ duration: 0.65, ease: STANDARD_EASE }}
+                    className="h-3 w-full rounded-full overflow-hidden flex surface mb-4 origin-left"
                   >
                     {languageBreakdown.map((item) => (
                       <div
@@ -718,10 +732,10 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
                     ))}
                   </motion.div>
 
-                  <div className="grid grid-cols-2 gap-x-4 gap-y-2 mb-6 pb-6 border-b border-[#cfe3d5]">
+                  <div className="grid grid-cols-2 gap-x-4 gap-y-2 mb-6 pb-6 border-b border-[#E5E7EB] dark:border-[#222730]">
                     {languageBreakdown.slice(0, 6).map((item) => (
                       <div key={item.language} className="flex items-center justify-between text-xs">
-                        <span className="flex items-center gap-2 text-[#132a1c] font-medium truncate">
+                        <span className="flex items-center gap-2 text-[#111317] dark:text-[#F8F9FA] font-medium truncate">
                           <span
                             className="w-2.5 h-2.5 rounded-sm flex-shrink-0"
                             style={{ backgroundColor: item.color }}
@@ -729,7 +743,7 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
                           />
                           <span className="truncate">{item.language}</span>
                         </span>
-                        <span className="font-mono tabular-nums text-[#587a64]">
+                        <span className="font-mono tabular-nums text-[#6B7280] dark:text-[#9CA3AF]">
                           {item.percentage}%
                         </span>
                       </div>
@@ -737,47 +751,47 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
                   </div>
                 </>
               ) : (
-                <p className="text-xs text-[#587a64] mb-6 pb-6 border-b border-[#cfe3d5]">
+                <p className="text-xs text-[#6B7280] dark:text-[#9CA3AF] mb-6 pb-6 border-b border-[#E5E7EB] dark:border-[#222730]">
                   Language metrics unavailable.
                 </p>
               )}
 
-              <h3 className="text-base font-bold text-[#132a1c] mb-3">Recent Public Activity</h3>
+              <h3 className="text-base font-bold text-[#111317] dark:text-[#F8F9FA] mb-3">Recent Public Activity</h3>
               {loading ? (
                 <div className="space-y-3">
                   {[0, 1, 2].map((i) => (
-                    <div key={i} className="h-10 bg-[#f5faf6] rounded-xl animate-pulse" />
+                    <div key={i} className="h-10 surface rounded-xl animate-pulse" />
                   ))}
                 </div>
               ) : recentEvents.length === 0 ? (
-                <p className="text-xs text-[#587a64]">
+                <p className="text-xs text-[#6B7280] dark:text-[#9CA3AF]">
                   No recent public events recorded in the past 90 days.
                 </p>
               ) : (
-                <ul className="divide-y divide-[#cfe3d5]">
+                <ul className="divide-y divide-[#E5E7EB] dark:divide-[#222730]">
                   {recentEvents.map((ev, idx) => (
                     <motion.li
                       key={ev.id}
                       initial={{ opacity: 0, x: -8 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={VIEWPORT_CONFIG}
-                      transition={{ duration: 0.25, delay: idx * 0.05, ease: EXECUTIVE_EASE }}
+                      transition={{ duration: 0.25, delay: idx * 0.05, ease: STANDARD_EASE }}
                       className="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold text-[#132a1c] truncate">
+                        <p className="text-xs font-semibold text-[#111317] dark:text-[#F8F9FA] truncate">
                           {ev.summary}
                         </p>
                         <a
                           href={`https://github.com/${ev.repoFull}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs font-mono text-[#245c3d] hover:underline truncate block"
+                          className="text-xs font-mono text-[#2563EB] dark:text-[#3B82F6] hover:underline truncate block"
                         >
                           {ev.repoShort}
                         </a>
                       </div>
-                      <span className="text-[11px] font-mono tabular-nums text-[#587a64] whitespace-nowrap shrink-0">
+                      <span className="text-[11px] font-mono tabular-nums text-[#6B7280] dark:text-[#9CA3AF] whitespace-nowrap shrink-0">
                         {ev.when}
                       </span>
                     </motion.li>
@@ -787,43 +801,42 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
             </div>
           </motion.div>
 
-          {/* Right Column: Recently Updated Repositories */}
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={VIEWPORT_CONFIG}
             variants={fadeUpItemVariants}
-            className="lg:col-span-7 bg-white border border-[#cfe3d5] rounded-3xl p-6 sm:p-7 flex flex-col"
+            className="lg:col-span-7 bg-white dark:bg-[#0B0D10] border border-[#E5E7EB] dark:border-[#222730] rounded-3xl p-6 sm:p-7 flex flex-col"
           >
             <div className="flex items-center justify-between gap-4 mb-4">
               <div>
-                <h3 className="text-base font-bold text-[#132a1c]">Recently Active Repositories</h3>
-                <p className="text-xs text-[#587a64]">
+                <h3 className="text-base font-bold text-[#111317] dark:text-[#F8F9FA]">Recently Active Repositories</h3>
+                <p className="text-xs text-[#6B7280] dark:text-[#9CA3AF]">
                   Sorted by most recent push on GitHub
                 </p>
               </div>
-              <GitBranch className="w-4 h-4 text-[#245c3d] flex-shrink-0" />
+              <GitBranch className="w-4 h-4 text-[#2563EB] dark:text-[#3B82F6] flex-shrink-0" />
             </div>
 
             {loading ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
                 {[0, 1, 2, 3].map((i) => (
-                  <div key={i} className="h-28 bg-[#f5faf6] rounded-2xl animate-pulse" />
+                  <div key={i} className="h-28 surface rounded-2xl animate-pulse" />
                 ))}
               </div>
             ) : topRepositories.length === 0 ? (
-              <div className="flex-1 flex items-center justify-center text-sm text-[#587a64] py-8">
+              <div className="flex-1 flex items-center justify-center text-sm text-[#6B7280] dark:text-[#9CA3AF] py-8">
                 No public repositories found for @{username}.
               </div>
             ) : (
-              <div className="divide-y divide-[#cfe3d5]">
+              <div className="divide-y divide-[#E5E7EB] dark:divide-[#222730]">
                 {topRepositories.map((repo, idx) => (
                   <motion.div
                     key={repo.id}
                     initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={VIEWPORT_CONFIG}
-                    transition={{ duration: 0.28, delay: idx * 0.04, ease: EXECUTIVE_EASE }}
+                    transition={{ duration: 0.28, delay: idx * 0.04, ease: STANDARD_EASE }}
                     className="py-4 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
                   >
                     <div className="min-w-0">
@@ -832,22 +845,22 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
                           href={repo.html_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-sm font-bold text-[#132a1c] group-hover:text-[#245c3d] transition-colors truncate"
+                          className="text-sm font-bold text-[#111317] dark:text-[#F8F9FA] group-hover:text-[#2563EB] dark:group-hover:text-[#3B82F6] transition-colors truncate"
                         >
                           {repo.name}
                         </a>
                       </div>
-                      <p className="text-xs text-[#3a5a46] mt-1 line-clamp-1">
+                      <p className="text-xs text-[#525866] dark:text-[#A1A8B3] mt-1 line-clamp-1">
                         {repo.description || 'AI, machine learning, or software engineering repository.'}
                       </p>
-                      <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#587a64]">
+                      <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#6B7280] dark:text-[#9CA3AF]">
                         <span>{repo.language ?? 'Documentation'}</span>
                         <span aria-hidden="true">·</span>
                         <span className="tabular-nums">Updated {formatRelativeDate(repo.pushed_at)}</span>
                         {repo.stargazers_count > 0 && (
                           <>
                             <span aria-hidden="true">·</span>
-                            <span className="inline-flex items-center gap-1 tabular-nums text-[#245c3d]">
+                            <span className="inline-flex items-center gap-1 tabular-nums text-[#CA8A04] dark:text-[#FACC15]">
                               <Star className="w-3 h-3" />
                               {repo.stargazers_count}
                             </span>
@@ -870,10 +883,12 @@ export const GitHubActivity: React.FC<GitHubActivityProps> = ({ personalInfo }) 
                       href={repo.html_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#f5faf6] hover:bg-[#d9efe0] border border-[#cfe3d5] text-xs font-medium text-[#132a1c] transition-colors self-start sm:self-center whitespace-nowrap shrink-0"
+                      onClick={() => studioAudio.playTick()}
+                      data-cursor-label="Code"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg surface hover:bg-[#EFF6FF] dark:hover:bg-[#172554]/40 border border-[#E5E7EB] dark:border-[#222730] hover:border-[#2563EB] dark:hover:border-[#3B82F6] text-xs font-medium text-[#111317] dark:text-[#F8F9FA] transition-colors self-start sm:self-center whitespace-nowrap shrink-0"
                     >
                       <span>Code</span>
-                      <ExternalLink className="w-3 h-3 text-[#245c3d]" />
+                      <ExternalLink className="w-3 h-3 text-[#2563EB] dark:text-[#3B82F6]" />
                     </motion.a>
                   </motion.div>
                 ))}

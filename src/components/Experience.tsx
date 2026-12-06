@@ -1,22 +1,21 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Briefcase, Calendar, MapPin, CheckCircle2 } from 'lucide-react';
+import { Calendar, MapPin, CheckCircle2 } from 'lucide-react';
 import { EXPERIENCE } from '../data/portfolioData';
 import {
   sectionContainerVariants,
   fadeUpItemVariants,
   VIEWPORT_CONFIG,
-  EXECUTIVE_EASE,
+  STANDARD_EASE,
 } from './motionPrimitives';
 
 export const Experience: React.FC = () => {
   return (
     <section
       id="experience"
-      className="py-20 relative bg-white"
+      className="py-20 relative bg-white dark:bg-[#0B0D10] transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -24,28 +23,29 @@ export const Experience: React.FC = () => {
           variants={sectionContainerVariants}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-          <motion.div
+          <motion.p
             variants={fadeUpItemVariants}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#d9efe0] border border-[#a8d5ba] text-[#132a1c] text-xs font-bold mb-3 shadow-sm"
+            className="text-xs font-mono font-semibold uppercase tracking-wider text-[#DC2626] dark:text-[#EF4444] mb-2"
           >
-            <Briefcase className="w-3.5 h-3.5 text-[#245c3d]" />
-            <span>Professional Contribution</span>
-          </motion.div>
+            08 · Professional Contribution
+          </motion.p>
           <motion.h2
             variants={fadeUpItemVariants}
-            className="text-3xl sm:text-4xl font-extrabold text-[#132a1c] tracking-tight"
+            className="text-3xl sm:text-4xl font-extrabold text-[#111317] dark:text-[#F8F9FA] tracking-tight text-balance"
           >
-            Work <span className="text-[#245c3d] underline decoration-[#a8d5ba]">Experience</span>
+            Academic{' '}
+            <span className="font-editorial italic font-normal text-[#2563EB] dark:text-[#3B82F6] underline decoration-[#EAB308] dark:decoration-[#FACC15] underline-offset-4">
+              Experience
+            </span>
           </motion.h2>
           <motion.p
             variants={fadeUpItemVariants}
-            className="mt-3 text-[#3a5a46] text-sm sm:text-base"
+            className="mt-3 text-[#525866] dark:text-[#A1A8B3] text-sm sm:text-base"
           >
             Conducting specialized academic workshops and training sessions on IoT and Machine Learning.
           </motion.p>
         </motion.div>
 
-        {/* Experience Timeline */}
         <div className="max-w-4xl mx-auto">
           {EXPERIENCE.map((exp, index) => (
             <motion.div
@@ -54,34 +54,36 @@ export const Experience: React.FC = () => {
               whileInView="visible"
               viewport={VIEWPORT_CONFIG}
               variants={fadeUpItemVariants}
-              className="bg-[#f5faf6] border border-[#cfe3d5] rounded-3xl p-6 sm:p-8 shadow-sm relative overflow-hidden"
+              className="surface border border-[#E5E7EB] dark:border-[#222730] rounded-3xl p-6 sm:p-8 shadow-sm relative overflow-hidden"
             >
-              <div className="absolute top-0 left-0 right-0 h-1 bg-[#5b9a74]" />
+              <div className="absolute top-0 left-0 right-0 h-1 bg-[#2563EB] dark:bg-[#3B82F6]" />
 
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                 <div>
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="px-3 py-1 rounded-full bg-[#245c3d] text-white font-bold text-xs">
+                  <div className="flex flex-wrap items-center gap-2.5 mb-2 text-xs font-mono">
+                    <span className="font-bold uppercase tracking-wider text-[#2563EB] dark:text-[#3B82F6]">
                       {exp.role}
                     </span>
-                    <span className="text-xs text-[#3a5a46] font-mono flex items-center gap-1 bg-[#f5faf6] px-2.5 py-1 rounded-lg border border-[#cfe3d5]">
-                      <Calendar className="w-3.5 h-3.5 text-[#245c3d]" />
+                    <span className="text-[#D1D5DB] dark:text-[#2E3440]" aria-hidden="true">·</span>
+                    <span className="text-[#525866] dark:text-[#A1A8B3] inline-flex items-center gap-1.5 tabular-nums">
+                      <Calendar className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#3B82F6]" />
                       <span>{exp.period}</span>
                     </span>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-[#132a1c]">
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#111317] dark:text-[#F8F9FA]">
                     {exp.institution}
                   </h3>
-                  <div className="flex items-center gap-1.5 text-[#587a64] text-xs mt-1">
-                    <MapPin className="w-3.5 h-3.5 text-[#245c3d]" />
+                  <div className="flex items-center gap-1.5 text-[#6B7280] dark:text-[#9CA3AF] text-xs mt-1">
+                    <MapPin className="w-3.5 h-3.5 text-[#DC2626] dark:text-[#EF4444]" />
                     <span>{exp.location}</span>
                   </div>
                 </div>
               </div>
 
-              {/* Responsibilities / Workshops */}
               <div className="space-y-4">
-                <h4 className="text-xs font-mono uppercase text-[#587a64] tracking-wider">Conducted Sessions & Workshops</h4>
+                <h4 className="text-xs font-mono uppercase text-[#6B7280] dark:text-[#9CA3AF] tracking-wider">
+                  Conducted Sessions &amp; Workshops
+                </h4>
                 <motion.div
                   initial="hidden"
                   whileInView="visible"
@@ -93,13 +95,13 @@ export const Experience: React.FC = () => {
                     <motion.div
                       key={rIdx}
                       variants={fadeUpItemVariants}
-                      whileHover={{ x: 4, transition: { duration: 0.2, ease: EXECUTIVE_EASE } }}
-                      className="flex items-start gap-3 bg-white border border-[#cfe3d5] hover:border-[#7ab893] rounded-2xl p-4 transition-colors"
+                      whileHover={{ x: 4, transition: { duration: 0.2, ease: STANDARD_EASE } }}
+                      className="flex items-start gap-3 bg-white dark:bg-[#0B0D10] border border-[#E5E7EB] dark:border-[#222730] hover:border-[#2563EB] dark:hover:border-[#3B82F6] rounded-2xl p-4 transition-colors"
                     >
-                      <div className="w-6 h-6 rounded-xl bg-[#d9efe0] border border-[#a8d5ba] flex items-center justify-center text-[#245c3d] flex-shrink-0 mt-0.5">
+                      <div className="w-6 h-6 rounded-xl surface border border-[#E5E7EB] dark:border-[#222730] flex items-center justify-center text-[#16A34A] dark:text-[#22C55E] flex-shrink-0 mt-0.5">
                         <CheckCircle2 className="w-4 h-4" />
                       </div>
-                      <p className="text-[#3a5a46] text-sm leading-relaxed">
+                      <p className="text-[#525866] dark:text-[#A1A8B3] text-sm leading-relaxed">
                         {resp}
                       </p>
                     </motion.div>

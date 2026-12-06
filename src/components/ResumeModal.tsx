@@ -10,7 +10,7 @@ interface ResumeModalProps {
 }
 
 export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
-  const pdfUrl = "/assets/aistudio/CV_Anakha_R__3__e209bef5.pdf";
+  const pdfUrl = '/assets/aistudio/CV_Anakha_R__3__e209bef5.pdf';
 
   return (
     <AnimatePresence>
@@ -21,7 +21,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           initial="hidden"
           animate="visible"
           exit="exit"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#132a1c]/50 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111317]/55 dark:bg-black/75 backdrop-blur-sm"
           onClick={onClose}
         >
           <motion.div
@@ -30,17 +30,17 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="bg-white border border-[#cfe3d5] rounded-3xl max-w-4xl w-full h-[90vh] flex flex-col shadow-2xl relative overflow-hidden text-[#132a1c]"
+            className="bg-white dark:bg-[#0B0D10] border border-[#E5E7EB] dark:border-[#222730] rounded-3xl max-w-4xl w-full h-[90vh] flex flex-col shadow-2xl relative overflow-hidden text-[#111317] dark:text-[#F8F9FA]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#cfe3d5] bg-[#f5faf6]">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E7EB] dark:border-[#222730] surface">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#245c3d] text-white flex items-center justify-center font-bold">
+                <div className="w-10 h-10 rounded-xl bg-[#2563EB] dark:bg-[#3B82F6] text-white flex items-center justify-center font-bold">
                   <FileText className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-[#132a1c]">{PERSONAL_INFO.name} - Resume</h3>
-                  <p className="text-xs text-[#587a64]">AI Postgraduate & Machine Learning Specialist</p>
+                  <h3 className="text-lg font-bold text-[#111317] dark:text-[#F8F9FA]">{PERSONAL_INFO.name} - Resume</h3>
+                  <p className="text-xs text-[#6B7280] dark:text-[#9CA3AF]">Artificial Intelligence Postgraduate</p>
                 </div>
               </div>
 
@@ -48,14 +48,14 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 <a
                   href={pdfUrl}
                   download="Anakha_R_Resume.pdf"
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#245c3d] hover:bg-[#1c4a31] text-white font-bold text-xs shadow-sm transition-colors"
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] dark:bg-[#3B82F6] dark:hover:bg-[#60A5FA] text-white font-bold text-xs shadow-sm transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download PDF</span>
                 </a>
                 <button
                   onClick={onClose}
-                  className="p-2 rounded-xl bg-white border border-[#cfe3d5] text-[#3a5a46] hover:text-[#132a1c] hover:bg-[#d9efe0] transition-colors"
+                  className="p-2 rounded-xl bg-white dark:bg-[#0B0D10] border border-[#E5E7EB] dark:border-[#222730] text-[#525866] dark:text-[#A1A8B3] hover:text-[#111317] dark:hover:text-[#F8F9FA] hover:border-[#2563EB] dark:hover:border-[#3B82F6] transition-colors"
                   aria-label="Close modal"
                 >
                   <X className="w-5 h-5" />
@@ -63,21 +63,21 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               </div>
             </div>
 
-            <div className="flex-1 bg-[#eef7f0] p-4 flex items-center justify-center overflow-hidden">
+            <div className="flex-1 surface p-4 flex items-center justify-center overflow-hidden">
               <iframe
                 src={`${pdfUrl}#view=FitH`}
                 title="Anakha R. Resume"
-                className="w-full h-full rounded-2xl border border-[#cfe3d5] bg-white"
+                className="w-full h-full rounded-2xl border border-[#E5E7EB] dark:border-[#222730] bg-white"
               />
             </div>
 
-            <div className="px-6 py-3 border-t border-[#cfe3d5] bg-[#f5faf6] flex items-center justify-between text-xs text-[#3a5a46]">
+            <div className="px-6 py-3 border-t border-[#E5E7EB] dark:border-[#222730] surface flex items-center justify-between text-xs text-[#525866] dark:text-[#A1A8B3]">
               <span>Source: Verified Professional Resume PDF</span>
               <a
                 href={pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#245c3d] hover:underline flex items-center gap-1 font-medium"
+                className="text-[#2563EB] dark:text-[#3B82F6] hover:underline flex items-center gap-1 font-medium"
               >
                 <span>Open in New Tab</span>
                 <ExternalLink className="w-3.5 h-3.5" />

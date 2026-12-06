@@ -76,7 +76,7 @@ export const OwnerAuthModal: React.FC<OwnerAuthModalProps> = ({
           initial="hidden"
           animate="visible"
           exit="exit"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#132a1c]/50 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111317]/55 dark:bg-black/75 backdrop-blur-sm"
           onClick={onClose}
         >
           <motion.div
@@ -85,24 +85,24 @@ export const OwnerAuthModal: React.FC<OwnerAuthModalProps> = ({
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="bg-white border border-[#cfe3d5] rounded-3xl max-w-md w-full shadow-2xl overflow-hidden text-[#132a1c]"
+            className="bg-white dark:bg-[#0B0D10] border border-[#E5E7EB] dark:border-[#222730] rounded-3xl max-w-md w-full shadow-2xl overflow-hidden text-[#111317] dark:text-[#F8F9FA]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#cfe3d5] bg-[#f5faf6]">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E7EB] dark:border-[#222730] surface">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#245c3d] text-white flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#2563EB] dark:bg-[#3B82F6] text-white flex items-center justify-center">
                   {isOwner ? <ShieldCheck className="w-5 h-5" /> : <Lock className="w-5 h-5" />}
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-[#132a1c]">Owner Studio Access</h3>
-                  <p className="text-xs text-[#587a64]">
+                  <h3 className="text-base font-bold text-[#111317] dark:text-[#F8F9FA]">Owner Studio Access</h3>
+                  <p className="text-xs text-[#6B7280] dark:text-[#9CA3AF]">
                     Protected live portfolio management
                   </p>
                 </div>
               </div>
               <button
                 onClick={onClose}
-                className="p-2 rounded-xl bg-white border border-[#cfe3d5] text-[#3a5a46] hover:text-[#132a1c] hover:bg-[#d9efe0] transition-colors"
+                className="p-2 rounded-xl bg-white dark:bg-[#0B0D10] border border-[#E5E7EB] dark:border-[#222730] text-[#525866] dark:text-[#A1A8B3] hover:text-[#111317] dark:hover:text-[#F8F9FA] hover:border-[#2563EB] dark:hover:border-[#3B82F6] transition-colors"
                 aria-label="Close modal"
               >
                 <X className="w-4 h-4" />
@@ -111,25 +111,25 @@ export const OwnerAuthModal: React.FC<OwnerAuthModalProps> = ({
 
             <div className="p-6 space-y-5">
               {displayError && (
-                <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 flex items-start gap-2.5 text-red-800 text-xs leading-relaxed">
-                  <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-red-600" />
+                <div className="p-3.5 rounded-xl bg-[#FEE2E2] dark:bg-[#450A0A] border border-[#FECACA] dark:border-[#7F1D1D] flex items-start gap-2.5 text-[#DC2626] dark:text-[#EF4444] text-xs leading-relaxed">
+                  <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
                   <span>{displayError}</span>
                 </div>
               )}
 
               {isOwner && user ? (
                 <div className="space-y-4">
-                  <div className="p-4 rounded-2xl bg-[#f5faf6] border border-[#cfe3d5] flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[#d9efe0] border border-[#a8d5ba] flex items-center justify-center text-[#245c3d] font-bold text-sm">
+                  <div className="p-4 rounded-2xl surface border border-[#E5E7EB] dark:border-[#222730] flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-[#EFF6FF] dark:bg-[#172554] border border-[#BFDBFE] dark:border-[#1E40AF] flex items-center justify-center text-[#2563EB] dark:text-[#3B82F6] font-bold text-sm">
                       {user.displayName?.[0]?.toUpperCase() || 'A'}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="text-sm font-bold text-[#132a1c] truncate">
+                      <div className="text-sm font-bold text-[#111317] dark:text-[#F8F9FA] truncate">
                         {user.displayName || 'Portfolio Owner'}
                       </div>
-                      <div className="text-xs text-[#587a64] truncate">{user.email}</div>
+                      <div className="text-xs text-[#6B7280] dark:text-[#9CA3AF] truncate">{user.email}</div>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-[#d9efe0] border border-[#a8d5ba] text-[#245c3d] text-[10px] font-bold uppercase tracking-wider">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#16A34A] dark:text-[#22C55E]">
                       Verified
                     </span>
                   </div>
@@ -140,7 +140,7 @@ export const OwnerAuthModal: React.FC<OwnerAuthModalProps> = ({
                         onClose();
                         onOpenEditor();
                       }}
-                      className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#245c3d] hover:bg-[#1c4a31] text-white font-bold text-xs shadow-sm transition-colors"
+                      className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] dark:bg-[#3B82F6] dark:hover:bg-[#60A5FA] text-white font-bold text-xs shadow-sm transition-colors"
                     >
                       <Edit3 className="w-4 h-4" />
                       <span>Edit Live Portfolio Details</span>
@@ -148,7 +148,7 @@ export const OwnerAuthModal: React.FC<OwnerAuthModalProps> = ({
                     <button
                       onClick={handleSignOut}
                       disabled={loading}
-                      className="w-full flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#f5faf6] border border-[#cfe3d5] hover:bg-[#eef7f0] text-[#3a5a46] font-semibold text-xs transition-colors"
+                      className="w-full flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl surface border border-[#E5E7EB] dark:border-[#222730] hover:border-[#2563EB] dark:hover:border-[#3B82F6] text-[#525866] dark:text-[#A1A8B3] font-semibold text-xs transition-colors"
                     >
                       <LogOut className="w-4 h-4" />
                       <span>Sign Out</span>
@@ -157,14 +157,14 @@ export const OwnerAuthModal: React.FC<OwnerAuthModalProps> = ({
                 </div>
               ) : (
                 <div className="space-y-4">
-                  <p className="text-xs text-[#3a5a46] leading-relaxed">
+                  <p className="text-xs text-[#525866] dark:text-[#A1A8B3] leading-relaxed">
                     Sign in with your verified Google account to edit your live portfolio headline, summary, and contact details directly from the browser. Visitors cannot access or modify these settings.
                   </p>
 
                   <button
                     onClick={handleGoogleSignIn}
                     disabled={loading}
-                    className="w-full flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-[#245c3d] hover:bg-[#1c4a31] disabled:opacity-60 text-white font-bold text-xs shadow-sm transition-colors"
+                    className="w-full flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] dark:bg-[#3B82F6] dark:hover:bg-[#60A5FA] disabled:opacity-60 text-white font-bold text-xs shadow-sm transition-colors"
                   >
                     <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
                       <path
