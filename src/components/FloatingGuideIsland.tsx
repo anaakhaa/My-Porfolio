@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Play,
@@ -20,7 +20,7 @@ import {
   SKILLS_CATEGORIES,
   Project,
 } from '../data/portfolioData';
-import { SPRING_EASE, STANDARD_EASE } from './motionPrimitives';
+import { STANDARD_EASE } from './motionPrimitives';
 import { studioAudio } from '../utils/studioAudio';
 
 interface FloatingGuideIslandProps {
@@ -187,14 +187,37 @@ export const FloatingGuideIsland: React.FC<FloatingGuideIslandProps> = ({
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [blinking, setBlinking] = useState(false);
   const [isSleeping, setIsSleeping] = useState(false);
+  const [collapsedWidth, setCollapsedWidth] = useState(148);
+  const [viewportWidth, setViewportWidth] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth : 1280
+  );
 
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const pillSizerRef = useRef<HTMLDivElement | null>(null);
   const eyesRef = useRef<HTMLDivElement | null>(null);
   const leftPupilRef = useRef<HTMLSpanElement | null>(null);
   const rightPupilRef = useRef<HTMLSpanElement | null>(null);
   const isSleepingRef = useRef(false);
+  const hoverCloseTimerRef = useRef<number | undefined>(undefined);
 
   const currentSection = PORTFOLIO_SECTIONS[activeSectionIndex] || PORTFOLIO_SECTIONS[0];
+
+  useEffect(() => {
+    const handleResize = () => setViewportWidth(window.innerWidth);
+    window.addEventListener('resize', handleResize, { passive: true });
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      window.clearTimeout(hoverCloseTimerRef.current);
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!pillSizerRef.current) return;
+    const measured = Math.ceil(pillSizerRef.current.getBoundingClientRect().width) + 2;
+    if (measured > 100) {
+      setCollapsedWidth(measured);
+    }
+  }, [currentSection.shortLabel]);
 
   // Idle sleep detector: after 1 minute (60,000ms) without mouse movement, scrolling, or interaction,
   // eyes smoothly close into sleeping slits with floating 'z' indicators and cartoon snore mimimi sound.
@@ -353,6 +376,7 @@ export const FloatingGuideIsland: React.FC<FloatingGuideIslandProps> = ({
         !containerRef.current.contains(e.target as Node)
       ) {
         setExpanded(false);
+        setMode('menu');
       }
     };
 
@@ -379,6 +403,7 @@ export const FloatingGuideIsland: React.FC<FloatingGuideIslandProps> = ({
         onAction: () => {
           scrollToSection('education', reducedMotion);
           setExpanded(false);
+          setMode('menu');
         },
       },
       {
@@ -392,6 +417,7 @@ export const FloatingGuideIsland: React.FC<FloatingGuideIslandProps> = ({
         onAction: () => {
           if (contextIq) onSelectProject(contextIq);
           setExpanded(false);
+          setMode('menu');
         },
       },
       {
@@ -405,6 +431,7 @@ export const FloatingGuideIsland: React.FC<FloatingGuideIslandProps> = ({
         onAction: () => {
           if (quadBite) onSelectProject(quadBite);
           setExpanded(false);
+          setMode('menu');
         },
       },
       {
@@ -417,6 +444,7 @@ export const FloatingGuideIsland: React.FC<FloatingGuideIslandProps> = ({
           if (kdiscBus) onSelectProject(kdiscBus);
           else scrollToSection('projects', reducedMotion);
           setExpanded(false);
+          setMode('menu');
         },
       },
       {
@@ -428,6 +456,7 @@ export const FloatingGuideIsland: React.FC<FloatingGuideIslandProps> = ({
         onAction: () => {
           scrollToSection('skills', reducedMotion);
           setExpanded(false);
+          setMode('menu');
         },
       },
       {
@@ -439,6 +468,7 @@ export const FloatingGuideIsland: React.FC<FloatingGuideIslandProps> = ({
         onAction: () => {
           scrollToSection('experience', reducedMotion);
           setExpanded(false);
+          setMode('menu');
         },
       },
       {
@@ -450,6 +480,7 @@ export const FloatingGuideIsland: React.FC<FloatingGuideIslandProps> = ({
         onAction: () => {
           onOpenResume();
           setExpanded(false);
+          setMode('menu');
         },
       },
     ];
@@ -462,15 +493,38 @@ export const FloatingGuideIsland: React.FC<FloatingGuideIslandProps> = ({
     PORTFOLIO_SECTIONS.find((s) => s.id === TOUR_STOP_IDS[tourStep]) ||
     PORTFOLIO_SECTIONS[0];
 
+  const handleOpenIsland = () => {
+    window.clearTimeout(hoverCloseTimerRef.current);
+    if (isSleepingRef.current) {
+      isSleepingRef.current = false;
+      setIsSleeping(false);
+      if (soundEnabled) studioAudio.playWake();
+    } else if (!expanded && soundEnabled) {
+      studioAudio.playPop();
+    }
+    if (!expanded) {
+      setExpanded(true);
+      setMode('menu');
+    }
+  };
+
+  const handleScheduleClose = () => {
+    window.clearTimeout(hoverCloseTimerRef.current);
+    if (mode !== 'menu') return;
+    hoverCloseTimerRef.current = window.setTimeout(() => {
+      setExpanded(false);
+    }, 140);
+  };
+
   const handleStartTour = () => {
-    studioAudio.playPop();
+    if (soundEnabled) studioAudio.playPop();
     setMode('tour');
     setTourStep(0);
     scrollToSection(TOUR_STOP_IDS[0], reducedMotion);
   };
 
   const handleTourMove = (delta: number) => {
-    studioAudio.playTick();
+    if (soundEnabled) studioAudio.playTick();
     const nextStep =
       (tourStep + delta + TOUR_STOP_IDS.length) % TOUR_STOP_IDS.length;
     setTourStep(nextStep);
@@ -478,7 +532,7 @@ export const FloatingGuideIsland: React.FC<FloatingGuideIslandProps> = ({
   };
 
   const handleEmailQuickAction = () => {
-    studioAudio.playPing();
+    if (soundEnabled) studioAudio.playPing();
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
       void navigator.clipboard.writeText(personalInfo.email).catch(() => undefined);
     }
@@ -493,42 +547,96 @@ export const FloatingGuideIsland: React.FC<FloatingGuideIslandProps> = ({
   const ringCircumference = 2 * Math.PI * ringRadius;
   const ringDashOffset =
     ringCircumference * (1 - Math.max(0.08, scrollProgress));
+  const expandedWidth = Math.min(366, Math.max(296, viewportWidth - 24));
 
   return (
     <div
       ref={containerRef}
-      className="fixed bottom-4 left-4 sm:bottom-5 sm:left-1/2 sm:-translate-x-1/2 z-40 print:hidden"
+      className="fixed bottom-4 left-1/2 -translate-x-1/2 min-[520px]:bottom-auto min-[520px]:top-2 z-[55] print:hidden"
     >
-      <AnimatePresence mode="wait" initial={false}>
-        {!expanded ? (
-          <motion.button
-            key="guide-island-collapsed"
-            type="button"
-            initial={{ opacity: 0, y: 12, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.94 }}
-            transition={{ duration: 0.24, ease: SPRING_EASE }}
-            whileHover={{ y: -2, scale: 1.02 }}
-            whileTap={{ scale: 0.97 }}
-            onClick={() => {
-              if (isSleepingRef.current) {
-                isSleepingRef.current = false;
-                setIsSleeping(false);
-                if (soundEnabled) studioAudio.playWake();
-              } else {
-                if (soundEnabled) studioAudio.playPop();
+      {/* Hidden natural-width sizer for exact collapsed pill width across all section labels */}
+      <div
+        ref={pillSizerRef}
+        aria-hidden="true"
+        className="fixed -top-40 left-0 invisible pointer-events-none inline-flex items-center justify-between gap-2.5 px-2.5 py-1.5 whitespace-nowrap"
+      >
+        <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1 px-2 py-1.5 rounded-full border border-transparent shrink-0">
+            <span className="w-4 h-4" />
+            <span className="w-4 h-4" />
+          </div>
+          <span className="text-[13px] font-bold tracking-tight pr-1">
+            {currentSection.shortLabel}
+          </span>
+        </div>
+        <span className="w-7 h-7 shrink-0" />
+      </div>
+
+      <motion.div
+        initial={false}
+        animate={{
+          width: expanded ? expandedWidth : collapsedWidth,
+          borderRadius: expanded ? 26 : 22,
+          paddingLeft: expanded ? 16 : 10,
+          paddingRight: expanded ? 16 : 10,
+          paddingTop: expanded ? 14 : 6,
+          paddingBottom: expanded ? 16 : 6,
+        }}
+        transition={
+          reducedMotion
+            ? { duration: 0.01 }
+            : {
+                type: 'spring',
+                stiffness: 440,
+                damping: 32,
+                mass: 0.85,
               }
-              setExpanded(true);
-              setMode('menu');
-            }}
-            data-cursor-label="Chico"
-            aria-label={`Open Chico · Currently viewing ${currentSection.shortLabel}`}
-            className="flex items-center gap-3 px-2.5 py-2 rounded-full bg-[#0E0E10] text-white border border-black/15 dark:border-white/15 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.45)] hover:shadow-[0_18px_40px_-10px_rgba(37,99,235,0.35)] transition-shadow"
-          >
+        }
+        style={{ transformOrigin: 'top center' }}
+        onMouseEnter={handleOpenIsland}
+        onPointerEnter={(e) => {
+          if (e.pointerType !== 'touch') handleOpenIsland();
+        }}
+        onMouseLeave={handleScheduleClose}
+        onClick={() => {
+          if (!expanded) handleOpenIsland();
+        }}
+        role={expanded ? 'region' : 'button'}
+        tabIndex={expanded ? -1 : 0}
+        onKeyDown={(e) => {
+          if (!expanded && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            handleOpenIsland();
+          }
+        }}
+        aria-expanded={expanded}
+        aria-label={
+          expanded
+            ? "Chico · Anakha's interactive portfolio guide"
+            : `Chico · Currently viewing ${currentSection.shortLabel}`
+        }
+        data-cursor-label="Chico"
+        className={`bg-[#0B0B0D] text-white border border-black/25 dark:border-white/15 select-none ${
+          expanded
+            ? 'shadow-[0_24px_60px_-14px_rgba(0,0,0,0.65)]'
+            : 'cursor-pointer shadow-[0_12px_30px_-8px_rgba(0,0,0,0.45)] hover:shadow-[0_16px_36px_-8px_rgba(37,99,235,0.35)]'
+        }`}
+      >
+        {/* Top Row: Persistent Eyes Capsule + Title (Intro / Chico) + Progress Ring */}
+        <div
+          className={`flex items-center justify-between gap-2.5 ${
+            expanded ? 'mb-3' : ''
+          }`}
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
             {/* Expressive Cursor-Tracking Eyes Capsule with Smooth Sleep Slits */}
             <div
               ref={eyesRef}
-              title={isSleeping ? 'Chico is sleeping · Move cursor or scroll to wake' : 'Chico · Active guide'}
+              title={
+                isSleeping
+                  ? 'Chico is sleeping · Move cursor or scroll to wake'
+                  : 'Chico · Active guide'
+              }
               className="relative flex items-center gap-1 px-2 py-1.5 rounded-full bg-[#191A1F] border border-white/10 shrink-0"
             >
               {/* Animated Floating 'z' Sleep Indicators */}
@@ -540,8 +648,8 @@ export const FloatingGuideIsland: React.FC<FloatingGuideIslandProps> = ({
                       initial={{ opacity: 0, y: 2, scale: 0.6 }}
                       animate={{
                         opacity: [0, 1, 1, 0],
-                        y: [-2, -9, -16, -22],
-                        x: [0, 3, 1, 5],
+                        y: [0, -4, -8, -12],
+                        x: [0, 4, 7, 10],
                         scale: [0.65, 0.95, 1.15, 1.25],
                       }}
                       transition={{
@@ -549,7 +657,7 @@ export const FloatingGuideIsland: React.FC<FloatingGuideIslandProps> = ({
                         repeat: Infinity,
                         ease: 'easeOut',
                       }}
-                      className="absolute -top-3.5 left-5 text-[11px] font-mono font-bold text-[#FACC15] select-none pointer-events-none"
+                      className="absolute -top-1.5 left-7 text-[11px] font-mono font-bold text-[#FACC15] select-none pointer-events-none z-10"
                     >
                       z
                     </motion.span>
@@ -558,8 +666,8 @@ export const FloatingGuideIsland: React.FC<FloatingGuideIslandProps> = ({
                       initial={{ opacity: 0, y: 2, scale: 0.5 }}
                       animate={{
                         opacity: [0, 0.9, 0.9, 0],
-                        y: [-1, -7, -14, -20],
-                        x: [1, -1, 3, 6],
+                        y: [1, -3, -7, -10],
+                        x: [2, 5, 9, 12],
                         scale: [0.5, 0.8, 1.0, 1.1],
                       }}
                       transition={{
@@ -568,7 +676,7 @@ export const FloatingGuideIsland: React.FC<FloatingGuideIslandProps> = ({
                         repeat: Infinity,
                         ease: 'easeOut',
                       }}
-                      className="absolute -top-3 left-6 text-[9px] font-mono font-bold text-[#FDE047] select-none pointer-events-none"
+                      className="absolute -top-1 left-8 text-[9px] font-mono font-bold text-[#FDE047] select-none pointer-events-none z-10"
                     >
                       z
                     </motion.span>
@@ -625,332 +733,301 @@ export const FloatingGuideIsland: React.FC<FloatingGuideIslandProps> = ({
               </span>
             </div>
 
-            {/* Active Section Title */}
-            <span className="text-sm font-bold tracking-tight text-white pr-1 whitespace-nowrap">
-              {currentSection.shortLabel}
-            </span>
-
-            {/* Circular Yellow Scroll Progress Ring */}
-            <span className="relative w-7 h-7 flex items-center justify-center shrink-0">
-              <svg
-                className="w-7 h-7 -rotate-90"
-                viewBox="0 0 28 28"
-                aria-hidden="true"
-              >
-                <circle
-                  cx="14"
-                  cy="14"
-                  r={ringRadius}
-                  fill="none"
-                  stroke="#27272A"
-                  strokeWidth="2.5"
-                />
-                <circle
-                  cx="14"
-                  cy="14"
-                  r={ringRadius}
-                  fill="none"
-                  stroke="#FDE047"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeDasharray={ringCircumference}
-                  strokeDashoffset={ringDashOffset}
-                  style={{ transition: 'stroke-dashoffset 140ms linear' }}
-                />
-              </svg>
-            </span>
-          </motion.button>
-        ) : (
-          <motion.div
-            key="guide-island-expanded"
-            initial={{ opacity: 0, y: 14, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.95 }}
-            transition={{ duration: 0.28, ease: SPRING_EASE }}
-            role="region"
-            aria-label="Chico · Anakha's interactive portfolio guide"
-            className="w-[calc(100vw-2rem)] sm:w-[370px] rounded-[28px] bg-[#0E0E10] text-white border border-black/20 dark:border-white/15 p-4 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.65)]"
-          >
-            {/* Header Row */}
-            <div className="flex items-center justify-between gap-3 mb-3">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div
-                  ref={eyesRef}
-                  className="relative flex items-center gap-1 px-2 py-1.5 rounded-full bg-[#191A1F] border border-white/10 shrink-0"
-                >
-                  <span className="w-4 h-4 flex items-center justify-center">
-                    <span
-                      className={`rounded-full flex items-center justify-center overflow-hidden transition-all duration-300 ease-in-out ${
-                        isSleeping ? 'w-3.5 h-[2.5px] bg-[#9CA3AF]' : 'w-4 h-4 bg-white'
-                      }`}
-                    >
-                      <span
-                        ref={leftPupilRef}
-                        className={`w-2 rounded-full bg-[#0E172A] relative flex items-start justify-end p-[1.5px] transition-all duration-150 ${
-                          isSleeping
-                            ? 'opacity-0 h-0 scale-y-0'
-                            : blinking
-                            ? 'opacity-100 h-0.5'
-                            : 'opacity-100 h-2'
-                        }`}
-                      >
-                        <span className="w-0.5 h-0.5 rounded-full bg-white" />
-                      </span>
-                    </span>
-                  </span>
-                  <span className="w-4 h-4 flex items-center justify-center">
-                    <span
-                      className={`rounded-full flex items-center justify-center overflow-hidden transition-all duration-300 ease-in-out ${
-                        isSleeping ? 'w-3.5 h-[2.5px] bg-[#9CA3AF]' : 'w-4 h-4 bg-white'
-                      }`}
-                    >
-                      <span
-                        ref={rightPupilRef}
-                        className={`w-2 rounded-full bg-[#0E172A] relative flex items-start justify-end p-[1.5px] transition-all duration-150 ${
-                          isSleeping
-                            ? 'opacity-0 h-0 scale-y-0'
-                            : blinking
-                            ? 'opacity-100 h-0.5'
-                            : 'opacity-100 h-2'
-                        }`}
-                      >
-                        <span className="w-0.5 h-0.5 rounded-full bg-white" />
-                      </span>
-                    </span>
-                  </span>
-                </div>
-
-                <div className="min-w-0">
-                  <div className="text-sm font-bold leading-tight text-white">
+            {/* Title: Section label when collapsed, Chico + subtitle when expanded */}
+            <div className="min-w-0">
+              {!expanded ? (
+                <span className="text-[13px] font-bold tracking-tight text-white pr-1 whitespace-nowrap">
+                  {currentSection.shortLabel}
+                </span>
+              ) : (
+                <div>
+                  <div className="text-sm font-bold leading-tight text-white whitespace-nowrap">
                     Chico
                   </div>
                   <div className="text-xs text-[#9CA3AF] truncate">
                     Anakha&apos;s guide · {currentSection.shortLabel}
                   </div>
                 </div>
-              </div>
-
-              <div className="flex items-center gap-1.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => {
-                    studioAudio.playTick();
-                    setExpanded(false);
-                    setMode('menu');
-                  }}
-                  aria-label="Collapse Chico"
-                  title="Collapse"
-                  className="relative w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors"
-                >
-                  <svg
-                    className="w-7 h-7 -rotate-90"
-                    viewBox="0 0 28 28"
-                    aria-hidden="true"
-                  >
-                    <circle
-                      cx="14"
-                      cy="14"
-                      r={ringRadius}
-                      fill="none"
-                      stroke="#27272A"
-                      strokeWidth="2.5"
-                    />
-                    <circle
-                      cx="14"
-                      cy="14"
-                      r={ringRadius}
-                      fill="none"
-                      stroke="#FDE047"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeDasharray={ringCircumference}
-                      strokeDashoffset={ringDashOffset}
-                    />
-                  </svg>
-                  <X className="w-3 h-3 text-[#9CA3AF] absolute" />
-                </button>
-              </div>
+              )}
             </div>
+          </div>
 
-            {/* Body Content Based on Mode */}
-            <AnimatePresence mode="wait">
-              {mode === 'menu' && (
-                <motion.div
-                  key="island-menu"
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.16, ease: STANDARD_EASE }}
+          {/* Top-Right Circular Progress Ring (acts as close button when expanded) */}
+          <div className="flex items-center shrink-0">
+            {expanded ? (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (soundEnabled) studioAudio.playTick();
+                  setExpanded(false);
+                  setMode('menu');
+                }}
+                aria-label="Collapse Chico"
+                title="Collapse"
+                className="relative w-7 h-7 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors"
+              >
+                <svg
+                  className="w-7 h-7 -rotate-90"
+                  viewBox="0 0 28 28"
+                  aria-hidden="true"
                 >
-                  <p className="text-sm text-[#E5E7EB] leading-snug mb-3.5 px-0.5">
-                    {currentSection.prompt}
-                  </p>
-
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={handleStartTour}
-                      data-cursor-label="Tour"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#F3F4F6] text-[#0E0E10] text-xs font-bold transition-colors whitespace-nowrap"
-                    >
-                      <Play className="w-3 h-3 fill-current" />
-                      <span>Take the tour</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        studioAudio.playPop();
-                        setMode('ask');
-                        setSelectedTopicId(guideTopics[0].id);
-                      }}
-                      data-cursor-label="Ask"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2563EB] hover:bg-[#3B82F6] text-white text-xs font-bold transition-colors whitespace-nowrap"
-                    >
-                      <Sparkles className="w-3 h-3" />
-                      <span>Ask Chico</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleEmailQuickAction}
-                      data-cursor-label="Email"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#23252A] hover:bg-[#2E3138] text-white text-xs font-bold transition-colors whitespace-nowrap"
-                    >
-                      {copiedEmail ? (
-                        <Check className="w-3 h-3 text-[#22C55E]" />
-                      ) : (
-                        <Mail className="w-3 h-3" />
-                      )}
-                      <span>{copiedEmail ? 'Copied!' : 'Email'}</span>
-                    </button>
-                  </div>
-                </motion.div>
-              )}
-
-              {mode === 'tour' && (
-                <motion.div
-                  key="island-tour"
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.16, ease: STANDARD_EASE }}
-                  className="space-y-3"
+                  <circle
+                    cx="14"
+                    cy="14"
+                    r={ringRadius}
+                    fill="none"
+                    stroke="#27272A"
+                    strokeWidth="2.5"
+                  />
+                  <circle
+                    cx="14"
+                    cy="14"
+                    r={ringRadius}
+                    fill="none"
+                    stroke="#FDE047"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeDasharray={ringCircumference}
+                    strokeDashoffset={ringDashOffset}
+                    style={{ transition: 'stroke-dashoffset 140ms linear' }}
+                  />
+                </svg>
+                {mode !== 'menu' && (
+                  <X className="w-3 h-3 text-[#9CA3AF] absolute" />
+                )}
+              </button>
+            ) : (
+              <span className="relative w-7 h-7 flex items-center justify-center shrink-0">
+                <svg
+                  className="w-7 h-7 -rotate-90"
+                  viewBox="0 0 28 28"
+                  aria-hidden="true"
                 >
-                  <div className="rounded-2xl bg-[#16181D] border border-white/10 p-3">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-[#FACC15] mb-1">
-                      <span>{tourSection.tourTitle}</span>
-                      <span className="tabular-nums text-[#9CA3AF]">
-                        {tourStep + 1} / {TOUR_STOP_IDS.length}
-                      </span>
-                    </div>
-                    <p className="text-xs text-[#E5E7EB] leading-relaxed">
-                      {tourSection.tourSummary}
+                  <circle
+                    cx="14"
+                    cy="14"
+                    r={ringRadius}
+                    fill="none"
+                    stroke="#27272A"
+                    strokeWidth="2.5"
+                  />
+                  <circle
+                    cx="14"
+                    cy="14"
+                    r={ringRadius}
+                    fill="none"
+                    stroke="#FDE047"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeDasharray={ringCircumference}
+                    strokeDashoffset={ringDashOffset}
+                    style={{ transition: 'stroke-dashoffset 140ms linear' }}
+                  />
+                </svg>
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* Expanded Body Content */}
+        <AnimatePresence initial={false}>
+          {expanded && (
+            <motion.div
+              key="island-expanded-body"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={
+                reducedMotion
+                  ? { duration: 0.01 }
+                  : {
+                      height: { duration: 0.22, ease: STANDARD_EASE },
+                      opacity: { duration: 0.16, ease: STANDARD_EASE },
+                    }
+              }
+              className="overflow-hidden"
+            >
+              <AnimatePresence mode="wait">
+                {mode === 'menu' && (
+                  <motion.div
+                    key="island-menu"
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.16, ease: STANDARD_EASE }}
+                  >
+                    <p className="text-[13px] text-[#E5E7EB] leading-snug mb-3.5 px-0.5">
+                      {currentSection.prompt}
                     </p>
-                  </div>
 
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
                       <button
                         type="button"
-                        onClick={() => handleTourMove(-1)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#23252A] hover:bg-[#2E3138] text-xs font-semibold text-white transition-colors"
+                        onClick={handleStartTour}
+                        data-cursor-label="Tour"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#F3F4F6] text-[#0E0E10] text-xs font-bold transition-colors whitespace-nowrap"
                       >
-                        <ChevronLeft className="w-3.5 h-3.5" />
-                        <span>Prev</span>
+                        <Play className="w-3 h-3 fill-current" />
+                        <span>Take the tour</span>
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => handleTourMove(1)}
-                        className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#F3F4F6] text-[#0E0E10] text-xs font-bold transition-colors"
-                      >
-                        <span>Next stop</span>
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
 
-                    <button
-                      type="button"
-                      onClick={() => {
-                        studioAudio.playTick();
-                        setMode('menu');
-                      }}
-                      className="text-xs font-medium text-[#9CA3AF] hover:text-white px-2 py-1 transition-colors"
-                    >
-                      Back
-                    </button>
-                  </div>
-                </motion.div>
-              )}
-
-              {mode === 'ask' && (
-                <motion.div
-                  key="island-ask"
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.16, ease: STANDARD_EASE }}
-                  className="space-y-2.5"
-                >
-                  {/* Topic selector buttons */}
-                  <div className="flex flex-wrap gap-1.5">
-                    {guideTopics.map((topic) => {
-                      const isActive = activeTopic.id === topic.id;
-                      return (
-                        <button
-                          key={topic.id}
-                          type="button"
-                          onClick={() => {
-                            studioAudio.playTick();
-                            setSelectedTopicId(topic.id);
-                          }}
-                          className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors ${
-                            isActive
-                              ? 'bg-[#2563EB] text-white'
-                              : 'bg-[#191A1F] text-[#D1D5DB] hover:bg-[#23252A] border border-white/10'
-                          }`}
-                        >
-                          {topic.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* Selected topic answer */}
-                  <div className="rounded-2xl bg-[#16181D] border border-white/10 p-3 space-y-2">
-                    <p className="text-xs text-[#E5E7EB] leading-relaxed">
-                      {activeTopic.answer}
-                    </p>
-                    <div className="flex items-center justify-between pt-1">
                       <button
                         type="button"
                         onClick={() => {
-                          studioAudio.playPop();
-                          activeTopic.onAction();
+                          if (soundEnabled) studioAudio.playPop();
+                          setMode('ask');
+                          setSelectedTopicId(guideTopics[0].id);
                         }}
-                        className="inline-flex items-center gap-1 text-xs font-bold text-[#60A5FA] hover:text-white transition-colors"
+                        data-cursor-label="Ask"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2563EB] hover:bg-[#3B82F6] text-white text-xs font-bold transition-colors whitespace-nowrap"
                       >
-                        <span>{activeTopic.actionLabel}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
+                        <Sparkles className="w-3 h-3" />
+                        <span>Ask Chico</span>
                       </button>
+
+                      <button
+                        type="button"
+                        onClick={handleEmailQuickAction}
+                        data-cursor-label="Email"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#23252A] hover:bg-[#2E3138] text-white text-xs font-bold transition-colors whitespace-nowrap"
+                      >
+                        {copiedEmail ? (
+                          <Check className="w-3 h-3 text-[#22C55E]" />
+                        ) : (
+                          <Mail className="w-3 h-3" />
+                        )}
+                        <span>{copiedEmail ? 'Copied!' : 'Email'}</span>
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+
+                {mode === 'tour' && (
+                  <motion.div
+                    key="island-tour"
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.16, ease: STANDARD_EASE }}
+                    className="space-y-3"
+                  >
+                    <div className="rounded-2xl bg-[#16181D] border border-white/10 p-3">
+                      <div className="flex items-center justify-between text-[11px] font-mono text-[#FACC15] mb-1">
+                        <span>{tourSection.tourTitle}</span>
+                        <span className="tabular-nums text-[#9CA3AF]">
+                          {tourStep + 1} / {TOUR_STOP_IDS.length}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#E5E7EB] leading-relaxed">
+                        {tourSection.tourSummary}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => handleTourMove(-1)}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#23252A] hover:bg-[#2E3138] text-xs font-semibold text-white transition-colors"
+                        >
+                          <ChevronLeft className="w-3.5 h-3.5" />
+                          <span>Prev</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleTourMove(1)}
+                          className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#F3F4F6] text-[#0E0E10] text-xs font-bold transition-colors"
+                        >
+                          <span>Next stop</span>
+                          <ChevronRight className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+
                       <button
                         type="button"
                         onClick={() => {
-                          studioAudio.playTick();
+                          if (soundEnabled) studioAudio.playTick();
                           setMode('menu');
                         }}
-                        className="text-[11px] text-[#9CA3AF] hover:text-white transition-colors"
+                        className="text-xs font-medium text-[#9CA3AF] hover:text-white px-2 py-1 transition-colors"
                       >
                         Back
                       </button>
                     </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                  </motion.div>
+                )}
+
+                {mode === 'ask' && (
+                  <motion.div
+                    key="island-ask"
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.16, ease: STANDARD_EASE }}
+                    className="space-y-2.5"
+                  >
+                    {/* Topic selector buttons */}
+                    <div className="flex flex-wrap gap-1.5">
+                      {guideTopics.map((topic) => {
+                        const isActive = activeTopic.id === topic.id;
+                        return (
+                          <button
+                            key={topic.id}
+                            type="button"
+                            onClick={() => {
+                              if (soundEnabled) studioAudio.playTick();
+                              setSelectedTopicId(topic.id);
+                            }}
+                            className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors ${
+                              isActive
+                                ? 'bg-[#2563EB] text-white'
+                                : 'bg-[#191A1F] text-[#D1D5DB] hover:bg-[#23252A] border border-white/10'
+                            }`}
+                          >
+                            {topic.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {/* Selected topic answer */}
+                    <div className="rounded-2xl bg-[#16181D] border border-white/10 p-3 space-y-2">
+                      <p className="text-xs text-[#E5E7EB] leading-relaxed">
+                        {activeTopic.answer}
+                      </p>
+                      <div className="flex items-center justify-between pt-1">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (soundEnabled) studioAudio.playPop();
+                            activeTopic.onAction();
+                          }}
+                          className="inline-flex items-center gap-1 text-xs font-bold text-[#60A5FA] hover:text-white transition-colors"
+                        >
+                          <span>{activeTopic.actionLabel}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (soundEnabled) studioAudio.playTick();
+                            setMode('menu');
+                          }}
+                          className="text-[11px] text-[#9CA3AF] hover:text-white transition-colors"
+                        >
+                          Back
+                        </button>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
     </div>
   );
 };
+
